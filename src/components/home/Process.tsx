@@ -97,7 +97,8 @@ const ProcessPinned = () => {
 
       const labels = q('[data-step-label]');
       const captions = q('[data-step-caption]');
-      const nums = q('[data-step-num]');
+      const nums = q(mobile ? '[data-step-num-m]' : '[data-step-num]');
+      const progress = q(mobile ? '[data-progress-m]' : '[data-progress]');
       const layers = q('[data-layer]');
 
       // Initial state
@@ -112,7 +113,7 @@ const ProcessPinned = () => {
       gsap.set(q('[data-final]'), { opacity: 0, scale: cfg.finalScale });
       gsap.set([...labels.slice(1), ...captions.slice(1)], { opacity: 0, y: cfg.labelShift });
       gsap.set(nums.slice(1), { opacity: 0.35 });
-      gsap.set(q('[data-progress]'), { scaleY: 0, transformOrigin: '50% 0%' });
+      gsap.set(progress, mobile ? { scaleX: 0, transformOrigin: '0% 50%' } : { scaleY: 0, transformOrigin: '50% 0%' });
 
       const tl = gsap.timeline({
         defaults: { ease: 'power2.out' },
@@ -154,7 +155,7 @@ const ProcessPinned = () => {
 
       // Hold the end, run the gold progress line across the whole thing
       tl.to({}, { duration: 1 - T }, 3 + T);
-      tl.to(q('[data-progress]'), { scaleY: 1, duration: 4, ease: 'none' }, 0);
+      tl.to(progress, { ...(mobile ? { scaleX: 1 } : { scaleY: 1 }), duration: 4, ease: 'none' }, 0);
 
       return () => {
         tl.scrollTrigger?.kill();
@@ -173,7 +174,12 @@ const ProcessPinned = () => {
     <section id="process" ref={root} className="relative bg-charcoal text-cream">
       <div data-pin className="relative h-svh w-full overflow-hidden">
         {/* Stage: stacked layers, same camera angle */}
-        <div className="absolute inset-0" aria-hidden="true">
+        {/* Mobile: framed at the photos' own 16:10 ratio so nothing is cropped off-screen.
+            Desktop: full-bleed. */}
+        <div
+          className="absolute inset-x-0 top-[max(24svh,10.5rem)] aspect-[16/10] overflow-hidden md:inset-0 md:top-0 md:aspect-auto"
+          aria-hidden="true"
+        >
           <img data-shell src={ASSETS.shell} alt="" className={`${img} will-change-transform`} decoding="async" />
           <div data-wipe-outer className="absolute inset-0 overflow-hidden will-change-transform">
             <div data-wipe-inner className="absolute inset-0 will-change-transform">
@@ -197,8 +203,8 @@ const ProcessPinned = () => {
         </div>
 
         {/* Readability overlays */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/30 to-charcoal/60" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-charcoal/70 via-transparent to-transparent" />
+        <div className="pointer-events-none absolute inset-0 hidden md:block bg-gradient-to-t from-charcoal via-charcoal/30 to-charcoal/60" />
+        <div className="pointer-events-none absolute inset-0 hidden md:block bg-gradient-to-r from-charcoal/70 via-transparent to-transparent" />
 
         {/* Header row */}
         <div className="absolute inset-x-0 top-24 md:top-28 z-10 px-6 md:px-12">
@@ -207,8 +213,8 @@ const ProcessPinned = () => {
         </div>
 
         {/* Step label */}
-        <div className="absolute inset-x-0 bottom-10 md:bottom-16 z-10 px-6 md:px-12 pr-20 md:pr-40">
-          <div className="relative h-[1.1em]" style={{ fontSize: 'clamp(3rem, 11vw, 9rem)' }}>
+        <div className="absolute inset-x-0 top-[calc(max(24svh,10.5rem)+62.5vw+3.25rem)] md:top-auto md:bottom-16 z-10 px-6 md:px-12 md:pr-40">
+          <div className="relative h-[1.1em]" style={{ fontSize: 'clamp(2.5rem, 11vw, 9rem)' }}>
             {STEPS.map((s, i) => (
               <h3
                 key={s.word}
@@ -233,15 +239,30 @@ const ProcessPinned = () => {
         </div>
 
         {/* Progress rail */}
-        <div className="absolute right-5 md:right-12 top-1/2 z-10 -translate-y-1/2 flex items-stretch gap-3 md:gap-5">
-          <ol className="flex flex-col justify-between py-0 text-[10px] md:text-xs tabular-nums tracking-[0.2em] text-cream">
+        {/* Mobile: horizontal, right under the photo */}
+        <div className="md:hidden absolute inset-x-6 top-[calc(max(24svh,10.5rem)+62.5vw+1rem)] z-10">
+          <div className="relative h-px w-full bg-cream/15">
+            <div data-progress-m className="absolute inset-0 bg-bronze will-change-transform" />
+          </div>
+          <ol className="mt-2 flex justify-between text-[10px] tabular-nums tracking-[0.2em] text-cream">
+            {STEPS.map((s, i) => (
+              <li key={s.word} data-step-num-m>
+                0{i + 1}
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* Desktop: vertical rail on the right */}
+        <div className="hidden md:flex absolute right-12 top-1/2 z-10 -translate-y-1/2 items-stretch gap-5">
+          <ol className="flex flex-col justify-between py-0 text-xs tabular-nums tracking-[0.2em] text-cream">
             {STEPS.map((s, i) => (
               <li key={s.word} data-step-num>
                 0{i + 1}
               </li>
             ))}
           </ol>
-          <div className="relative w-px h-[38svh] md:h-[46svh] bg-cream/15">
+          <div className="relative w-px h-[46svh] bg-cream/15">
             <div data-progress className="absolute inset-0 bg-bronze will-change-transform" />
           </div>
         </div>
