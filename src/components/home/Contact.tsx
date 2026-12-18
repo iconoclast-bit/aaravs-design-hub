@@ -71,7 +71,7 @@ const Contact = () => {
         <div className="col-span-12 md:col-span-5 flex flex-col justify-between">
           <div>
             <span className="text-[10px] uppercase tracking-[0.4em] text-bronze">
-              (Inquire) — 06
+              (Inquire) — 07
             </span>
             <motion.h2
               initial={{ opacity: 0, y: 40 }}

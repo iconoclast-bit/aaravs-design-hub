@@ -61,7 +61,7 @@ const Services = () => {
         <div className="container mx-auto">
           <div className="flex items-baseline justify-between mb-16 md:mb-24">
             <span className="text-[10px] uppercase tracking-[0.4em] text-cream/50">
-              (Services) — 03
+              (Services) — 04
             </span>
             <span className="text-[10px] uppercase tracking-[0.4em] text-cream/50">
               Hover to explore
