@@ -50,7 +50,7 @@ const Testimonials = () => {
       <div className="container mx-auto px-6 md:px-12 grid grid-cols-12 gap-6">
         <div className="col-span-12 md:col-span-5">
           <span className="text-[10px] uppercase tracking-[0.4em] text-cream/50">
-            (Testimony) — 05
+            (Testimony) — 06
           </span>
           <div className="mt-6 flex items-center gap-4">
             <span className="font-serif italic text-bronze text-2xl tabular-nums">
