@@ -2,6 +2,7 @@ import Layout from '@/components/Layout';
 import Hero from '@/components/home/Hero';
 import Intro from '@/components/motion/Intro';
 import ScrollBand from '@/components/home/ScrollBand';
+import Journey from '@/components/home/Journey';
 import About from '@/components/home/About';
 import Process from '@/components/home/Process';
 import Services from '@/components/home/Services';
@@ -20,6 +21,7 @@ const Index = () => {
     <Layout>
       <Intro />
       <Hero />
+      <Journey />
       <ScrollBand />
       <Gallery />
       <Services />

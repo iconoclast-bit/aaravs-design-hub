@@ -45,3 +45,11 @@ Asked for: an animated entry, interior elements moving in the background, a firs
 - **Hero** (`src/components/home/Hero.tsx`, `HeroBackdrop.tsx`): the room photo sits in an arch that rises open; the headline rises word by word; a drafting-board drawing behind it (pendants that sway, a plan door that opens and closes, a lounge chair, a dimension line) draws itself and drifts with the pointer. A bronze seal turns as you scroll. Loops pause when the hero is off screen.
 - **Through the page**: section titles rise word by word, photos are uncovered from the bottom, a two-line word band slides with the scroll, project pictures show a "View" disc under the mouse, Lenis smooth scroll is back on desktop (paused under dialogs and menus).
 - All of it is set with `data-reveal` attributes (`src/hooks/use-scroll-reveals.ts`); reduced-motion visitors get the finished page with nothing moving.
+
+## Reel-inspired pass (December 2026)
+
+Ayush shared reels from design.techie (scroll-driven product sites built with Claude and AI video). Techniques taken, not the look:
+
+- **Scroll-driven camera journey** (`src/components/home/Journey.tsx`): the screen holds while you scroll, the camera pushes into each room and the next one opens through an arched doorway; scrolling up walks back out. Five rooms from the studio's own renders. Reduced motion gets a plain list.
+- **Giant word behind the subject**: "Design by Aarav" set huge and faint across the bottom of the hero, sliding as you scroll.
+- The reels use AI-generated video for true camera flights. With a video tool connected (for example Higgsfield or Runway), the journey's still photos could be swapped for scroll-scrubbed footage of a real walk-through.

@@ -47,6 +47,7 @@ const Hero = () => {
       gsap.set('[data-arch]', { clipPath: 'inset(100% 0% 0% 0% round 999px 999px 0px 0px)' });
       gsap.set('[data-arch] img', { scale: 1.22 });
       gsap.set('[data-outline]', { opacity: 0 });
+      gsap.set('[data-giant]', { opacity: 0, scale: 0.92 });
       gsap.set('[data-seal]', { opacity: 0, scale: 0.8, rotate: -40 });
       gsap.set('[data-fade], [data-door], [data-depth-label]', { opacity: 0 });
 
@@ -58,6 +59,7 @@ const Hero = () => {
         .to('[data-fadeup]', { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 }, 0.55)
         .fromTo('[data-outline]', { x: 0, y: 0 }, { opacity: 1, x: 14, y: -14, duration: 1.1 }, 0.9)
         .to('[data-seal]', { opacity: 1, scale: 1, rotate: 0, duration: 1.2 }, 1.0)
+        .to('[data-giant]', { opacity: 1, scale: 1, duration: 1.6, ease: 'power2.out' }, 0.2)
         .to(draws, { strokeDashoffset: 0, duration: 1.6, stagger: 0.05, ease: 'power2.inOut' }, 0.3)
         .to('[data-fade], [data-door], [data-depth-label]', { opacity: 1, duration: 0.8 }, 1.4)
         .fromTo(
@@ -86,7 +88,8 @@ const Hero = () => {
         .to('[data-arch] img', { yPercent: 9, ease: 'none' }, 0)
         .to('[data-seal-ring]', { rotate: 160, svgOrigin: '100 100', ease: 'none' }, 0)
         .to('[data-backdrop]', { y: 90, ease: 'none' }, 0)
-        .to('[data-copy]', { y: -40, ease: 'none' }, 0);
+        .to('[data-copy]', { y: -40, ease: 'none' }, 0)
+        .to('[data-giant]', { xPercent: -30, ease: 'none' }, 0);
 
       // The drawing follows the pointer, each layer at its own depth.
       if (window.matchMedia('(pointer: fine)').matches) {
@@ -131,6 +134,14 @@ const Hero = () => {
       <div data-backdrop className="absolute inset-0">
         <HeroBackdrop />
       </div>
+
+      <p
+        data-giant
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 select-none whitespace-nowrap pl-[3vw] font-serif text-[21vw] leading-[0.74] text-ink/[0.05]"
+      >
+        Design by Aarav
+      </p>
 
       <div className="shell relative grid items-center gap-12 lg:grid-cols-12">
         <div data-copy className="lg:col-span-6">

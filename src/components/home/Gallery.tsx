@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { projects, projectByKey, projectMeta } from '@/assets/portfolio';
 import SplitWords from '@/components/motion/SplitWords';
 
-const picks = ['a1', 'd4', 'office-2', 'd5', 'office-1'].map(projectByKey);
+const picks = ['d4', 'd7', 'office-2', 'd5', 'office-1'].map(projectByKey);
 
 const Tile = ({ p, className = '', aspect }: { p: (typeof picks)[number]; className?: string; aspect: string }) => (
   <Link to={`/gallery?project=${p.key}`} data-cursor="View" className={`group block ${className}`}>

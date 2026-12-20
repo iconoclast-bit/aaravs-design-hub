@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { projectByKey } from '@/assets/portfolio';
 import SplitWords from '@/components/motion/SplitWords';
 
-const photo = projectByKey('a5');
+const photo = projectByKey('d6');
 
 /** The studio in a few lines, for the home page. The About page has the longer version. */
 const About = () => (
