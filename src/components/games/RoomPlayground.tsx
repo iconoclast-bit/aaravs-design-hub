@@ -250,7 +250,7 @@ const RoomPlayground = ({ onClose }: Props) => {
       <div className="p-6 md:p-8 pb-4">
         <div className="flex items-center gap-2 text-bronze">
           <Sparkles className="h-3.5 w-3.5" />
-          <span className="text-[10px] uppercase tracking-[0.4em]">Room Playground</span>
+          <span className="text-[10px]">Room Playground</span>
         </div>
         <h3 className="mt-2 font-serif italic font-light text-2xl md:text-3xl">
           Compose your <span className="not-italic">room</span>.
@@ -261,7 +261,7 @@ const RoomPlayground = ({ onClose }: Props) => {
             <button
               key={r}
               onClick={() => chooseRoom(r)}
-              className={`px-4 py-2 text-[10px] uppercase tracking-[0.3em] border transition-colors ${
+              className={`px-4 py-2 text-[10px] border transition-colors ${
                 room === r
                   ? 'border-bronze bg-bronze text-charcoal'
                   : 'border-charcoal/20 text-charcoal/60 hover:border-charcoal'
@@ -303,7 +303,7 @@ const RoomPlayground = ({ onClose }: Props) => {
             {rows.map((r) => (
               <li key={r.key} className="py-3 flex items-baseline justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-bronze">
+                  <p className="text-[10px] text-bronze">
                     {r.label}
                   </p>
                   <p className="font-serif italic text-base mt-0.5 truncate">
@@ -312,7 +312,7 @@ const RoomPlayground = ({ onClose }: Props) => {
                 </div>
                 <button
                   onClick={() => swap(r.key)}
-                  className="shrink-0 text-[10px] uppercase tracking-[0.3em] text-charcoal/60 hover:text-charcoal border border-charcoal/20 hover:border-charcoal px-3 py-1.5 transition-colors"
+                  className="shrink-0 text-[10px] text-charcoal/60 hover:text-charcoal border border-charcoal/20 hover:border-charcoal px-3 py-1.5 transition-colors"
                 >
                   Swap
                 </button>
@@ -326,7 +326,7 @@ const RoomPlayground = ({ onClose }: Props) => {
                 key={i}
                 onClick={() => setLookIdx(i)}
                 aria-label={`Look ${i + 1}`}
-                className={`h-1.5 transition-all ${
+                className={`h-1.5 transition-colors ${
                   i === lookIdx ? 'w-8 bg-bronze' : 'w-4 bg-charcoal/20 hover:bg-charcoal/40'
                 }`}
               />
@@ -336,7 +336,7 @@ const RoomPlayground = ({ onClose }: Props) => {
           {!saved ? (
             <button
               onClick={saveBoard}
-              className="mt-6 inline-flex items-center justify-center gap-2 bg-charcoal text-cream px-6 py-3 text-[11px] uppercase tracking-[0.3em] hover:bg-bronze hover:text-charcoal transition-colors"
+              className="mt-6 inline-flex items-center justify-center gap-2 bg-charcoal text-cream px-6 py-3 text-[11px] hover:bg-bronze hover:text-charcoal transition-colors"
             >
               Save my board
             </button>
@@ -347,7 +347,7 @@ const RoomPlayground = ({ onClose }: Props) => {
               transition={{ duration: 0.5 }}
               className="mt-6 border border-bronze/40 bg-charcoal text-cream p-4"
             >
-              <div className="flex items-center gap-2 text-bronze text-[10px] uppercase tracking-[0.3em]">
+              <div className="flex items-center gap-2 text-bronze text-[10px]">
                 <Check className="h-3.5 w-3.5" /> Perk unlocked
               </div>
               <p className="mt-2 text-sm text-cream/85">
@@ -355,7 +355,7 @@ const RoomPlayground = ({ onClose }: Props) => {
               </p>
               <button
                 onClick={openWhatsapp}
-                className="mt-3 inline-flex items-center gap-2 bg-bronze text-charcoal px-5 py-2.5 text-[11px] uppercase tracking-[0.3em] hover:bg-cream transition-colors"
+                className="mt-3 inline-flex items-center gap-2 bg-bronze text-charcoal px-5 py-2.5 text-[11px] hover:bg-cream transition-colors"
               >
                 <MessageCircle className="h-4 w-4" />
                 Send board to Aarav

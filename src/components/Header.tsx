@@ -1,138 +1,129 @@
-
-import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, Phone, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Menu, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import Brand from './Brand';
+import { NAV, STUDIO, telHref, whatsappHref, DEFAULT_WHATSAPP_TEXT } from '@/lib/site';
+import { WhatsAppIcon } from './icons';
 
 const Header = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
   const location = useLocation();
-  
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      setIsScrolled(scrollPosition > 60);
-    };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navItems = [
-    { title: 'Home', path: '/' },
-    { title: 'About', path: '/about' },
-    { title: 'Services', path: '/services' },
-    { title: 'Gallery', path: '/gallery' },
-    { title: 'Contact', path: '/contact' },
-  ];
-
-  const toggleMobileMenu = () => {
-    setMobileMenuOpen(!mobileMenuOpen);
-  };
+  useEffect(() => setOpen(false), [location.pathname]);
 
   useEffect(() => {
-    // Close mobile menu when route changes
-    setMobileMenuOpen(false);
-  }, [location]);
+    document.body.style.overflow = open ? 'hidden' : '';
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
 
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+      >
+        Skip to content
+      </a>
       <header
         className={cn(
-          "fixed w-full z-30 transition-all duration-300 py-4",
-          isScrolled ? "bg-white/90 backdrop-blur-md shadow-md py-3" : "bg-black/20 backdrop-blur-sm"
+          'sticky top-0 z-40 border-b bg-paper/95 backdrop-blur-sm',
+          'transition-[border-color] duration-200',
+          scrolled ? 'border-ink/10' : 'border-transparent',
         )}
       >
-        <div className="container mx-auto px-4 flex justify-between items-center">
-          <Link to="/" className="z-50">
-            <img
-              src="/lovable-uploads/ec7cfc27-e79c-47fa-bda0-0b1c58f6ded2.png"
-              alt="Design by Aarav"
-              className={cn(
-                "h-16 w-auto transition-all duration-300",
-                !isScrolled && "brightness-0 invert"
-              )}
-            />
-          </Link>
+        <div className="shell flex h-16 items-center justify-between gap-6 md:h-20">
+          <Brand />
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex gap-8 items-center">
-            {navItems.map(item => (
-              <Link
+          <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+            {NAV.map((item) => (
+              <NavLink
                 key={item.path}
                 to={item.path}
-                className={cn(
-                  "nav-link uppercase tracking-wider text-sm font-display transition-colors duration-300",
-                  location.pathname === item.path ? "active" : "",
-                  isScrolled ? "text-aarav-black hover:text-aarav-gold" : "text-white hover:text-aarav-gold"
-                )}
+                className={({ isActive }) =>
+                  cn(
+                    'text-nav transition-colors duration-150',
+                    isActive ? 'text-ink underline decoration-bronze underline-offset-8' : 'text-ink-2 hover:text-ink',
+                  )
+                }
               >
                 {item.title}
-              </Link>
+              </NavLink>
             ))}
-            <Button
-              asChild
-              className={cn(
-                "rounded-none transition-colors duration-300",
-                isScrolled
-                  ? "bg-aarav-black hover:bg-aarav-gold text-white"
-                  : "bg-white/10 hover:bg-white/20 text-white border border-white/30"
-              )}
-            >
-              <Link to="/contact">Book Consultation</Link>
-            </Button>
           </nav>
 
-          {/* Mobile Menu Button */}
+          <div className="hidden items-center gap-6 lg:flex">
+            <a href={telHref} className="flex items-center gap-2 text-nav text-ink-2 transition-colors duration-150 hover:text-ink">
+              <Phone className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              {STUDIO.phoneDisplay}
+            </a>
+            <Link to="/contact" className="btn btn-primary btn-sm">
+              Book a consultation
+            </Link>
+          </div>
+
           <button
-            className={cn(
-              "md:hidden relative z-[110] transition-colors duration-300",
-              mobileMenuOpen ? "text-aarav-black" : isScrolled ? "text-aarav-black" : "text-white"
-            )}
-            onClick={toggleMobileMenu}
-            aria-label="Toggle menu"
-            aria-expanded={mobileMenuOpen}
+            type="button"
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-ink lg:hidden"
+            onClick={() => setOpen((o) => !o)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
           >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {open ? <X className="h-6 w-6" strokeWidth={1.5} /> : <Menu className="h-6 w-6" strokeWidth={1.5} />}
           </button>
         </div>
       </header>
 
-      {/* Mobile Navigation Overlay — rendered outside header to escape its stacking context */}
       <div
+        id="mobile-menu"
         className={cn(
-          "md:hidden fixed inset-0 z-[100] bg-white transition-all duration-300 ease-in-out",
-          mobileMenuOpen
-            ? "opacity-100 visible pointer-events-auto"
-            : "opacity-0 invisible pointer-events-none"
+          'fixed inset-x-0 bottom-0 top-16 z-30 flex flex-col bg-paper lg:hidden',
+          'transition-[opacity,transform] duration-200',
+          open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0',
         )}
+        aria-hidden={!open}
       >
-        <nav className="flex flex-col gap-8 items-center justify-center h-full w-full px-6">
-          {navItems.map(item => (
-            <Link
+        <nav aria-label="Mobile" className="shell flex flex-col pt-6">
+          {[{ title: 'Home', path: '/' }, ...NAV].map((item) => (
+            <NavLink
               key={item.path}
               to={item.path}
-              className={cn(
-                "nav-link uppercase tracking-wider font-display text-lg",
-                location.pathname === item.path ? "active text-aarav-gold" : "text-aarav-black"
-              )}
+              end
+              tabIndex={open ? 0 : -1}
+              className={({ isActive }) =>
+                cn('border-b border-ink/10 py-4 font-serif text-[32px] leading-tight', isActive ? 'text-ink' : 'text-ink-2')
+              }
             >
               {item.title}
-            </Link>
+            </NavLink>
           ))}
-          <Button
-            asChild
-            className="mt-4 bg-aarav-black hover:bg-aarav-gray-600 text-white rounded-none"
-          >
-            <Link to="/contact">Book Consultation</Link>
-          </Button>
         </nav>
+        <div className="shell mt-auto grid gap-3 pb-8">
+          <p className="text-sm text-ink-3">{STUDIO.replyPromise}</p>
+          <a href={whatsappHref(DEFAULT_WHATSAPP_TEXT)} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} className="btn btn-primary">
+            <WhatsAppIcon /> Message on WhatsApp
+          </a>
+          <a href={telHref} tabIndex={open ? 0 : -1} className="btn btn-secondary">
+            <Phone className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" /> Call {STUDIO.phoneDisplay}
+          </a>
+        </div>
       </div>
     </>
   );
 };
-
 
 export default Header;

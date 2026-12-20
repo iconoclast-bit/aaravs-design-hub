@@ -10,7 +10,7 @@ export default {
 	],
 	prefix: "",
 	theme: {
-		container: { center: true, padding: '1.5rem', screens: { '2xl': '1440px' } },
+		container: { center: true, padding: '1.5rem', screens: { '2xl': '1280px' } },
 		extend: {
 			colors: {
 				border: 'hsl(var(--border))',
@@ -25,14 +25,18 @@ export default {
 				accent: { DEFAULT: 'hsl(var(--accent))', foreground: 'hsl(var(--accent-foreground))' },
 				popover: { DEFAULT: 'hsl(var(--popover))', foreground: 'hsl(var(--popover-foreground))' },
 				card: { DEFAULT: 'hsl(var(--card))', foreground: 'hsl(var(--card-foreground))' },
-				charcoal: 'hsl(var(--charcoal))',
-				cream: 'hsl(var(--cream))',
-				bronze: 'hsl(var(--bronze))',
-				champagne: 'hsl(var(--champagne))',
+				paper: { DEFAULT: 'hsl(var(--paper) / <alpha-value>)', raised: 'hsl(var(--paper-raised) / <alpha-value>)' },
+				sheet: 'hsl(var(--sheet) / <alpha-value>)',
+				ink: { DEFAULT: 'hsl(var(--ink) / <alpha-value>)', 2: 'hsl(var(--ink-2) / <alpha-value>)', 3: 'hsl(var(--ink-3) / <alpha-value>)' },
+				night: { DEFAULT: 'hsl(var(--night) / <alpha-value>)', raised: 'hsl(var(--night-raised) / <alpha-value>)', ink: 'hsl(var(--night-ink) / <alpha-value>)', 'ink-2': 'hsl(var(--night-ink-2) / <alpha-value>)' },
+				charcoal: 'hsl(var(--charcoal) / <alpha-value>)',
+				cream: 'hsl(var(--cream) / <alpha-value>)',
+				bronze: { DEFAULT: 'hsl(var(--bronze) / <alpha-value>)', ink: 'hsl(var(--bronze-ink) / <alpha-value>)' },
+				champagne: 'hsl(var(--champagne) / <alpha-value>)',
 				// legacy tokens kept for existing pages
 				aarav: {
-					black: 'hsl(var(--charcoal))',
-					gold: 'hsl(var(--bronze))',
+					black: 'hsl(var(--charcoal) / <alpha-value>)',
+					gold: 'hsl(var(--bronze) / <alpha-value>)',
 					gray: {
 						100: '#F8F8F8', 200: '#E0E0E0', 300: '#C8C8C8',
 						400: '#888888', 500: '#707070', 600: '#505050',
@@ -54,9 +58,10 @@ export default {
 				md: 'calc(var(--radius) - 2px)',
 				sm: 'calc(var(--radius) - 4px)'
 			},
+			fontSize: { nav: ['15px', '22px'], 'serif-md': ['28px', '1.15'] },
 			fontFamily: {
-				sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-				serif: ['"Cormorant Garamond"', 'Playfair Display', 'Georgia', 'serif'],
+				sans: ['"Instrument Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+				serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
 				display: ['"Cormorant Garamond"', 'serif'],
 			},
 			keyframes: {

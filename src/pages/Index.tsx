@@ -1,11 +1,10 @@
-
 import Layout from '@/components/Layout';
 import Hero from '@/components/home/Hero';
 import About from '@/components/home/About';
 import Process from '@/components/home/Process';
 import Services from '@/components/home/Services';
 import Gallery from '@/components/home/Gallery';
-import Testimonials from '@/components/home/Testimonials';
+import Testimonials, { SHOW_TESTIMONIALS } from '@/components/home/Testimonials';
 import Contact from '@/components/home/Contact';
 import { usePageMeta } from '@/hooks/use-page-meta';
 
@@ -18,12 +17,14 @@ const Index = () => {
   return (
     <Layout>
       <Hero />
-      <About />
-      <Process />
-      <Services />
       <Gallery />
-      <Testimonials />
-      <Contact />
+      <Services />
+      <Process />
+      <About />
+      {SHOW_TESTIMONIALS && <Testimonials />}
+      <div className="border-t border-ink/10">
+        <Contact />
+      </div>
     </Layout>
   );
 };

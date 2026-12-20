@@ -1,120 +1,53 @@
-import { motion } from 'framer-motion';
-import { ArrowDown } from 'lucide-react';
-import { portfolio } from '@/assets/portfolio';
+import { Link } from 'react-router-dom';
+import { projectByKey } from '@/assets/portfolio';
 
-const Hero = () => {
-  const stagger = {
-    hidden: {},
-    show: { transition: { staggerChildren: 0.15, delayChildren: 0.3 } },
-  };
-  const line = {
-    hidden: { y: 60, opacity: 0 },
-    show: { y: 0, opacity: 1, transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } },
-  };
+const hero = projectByKey('living-arch');
 
-  const scrollToInquire = () => {
-    document.getElementById('inquire')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-charcoal text-cream">
-      {/* Abstract textured background — no fake living-room stock */}
-      <motion.div
-        initial={{ scale: 1.1, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-0"
-        aria-hidden="true"
-      >
-        <div className="absolute inset-0 bg-charcoal" />
-        <img
-          src={portfolio.livingArch}
-          alt="Signature Design by Aarav interior"
-          className="absolute inset-0 h-full w-full object-cover opacity-55"
-        />
-        <div
-          className="absolute inset-0 opacity-40 mix-blend-soft-light"
-          style={{
-            backgroundImage:
-              'radial-gradient(1200px 600px at 20% 30%, hsl(var(--bronze) / 0.35), transparent 60%), radial-gradient(900px 500px at 80% 70%, hsl(var(--champagne) / 0.18), transparent 65%)',
-          }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/60 via-charcoal/40 to-charcoal" />
-      </motion.div>
-
-      {/* Top eyebrow */}
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.6, duration: 1 }}
-        className="absolute top-28 md:top-32 left-0 right-0 z-10 flex justify-center px-6"
-      >
-        <span className="text-[10px] md:text-xs uppercase tracking-[0.4em] text-cream/60 text-center">
-          Serving clients across India — Est. 2014
-        </span>
-      </motion.div>
-
-      {/* Content */}
-      <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 pt-40 pb-32 text-center">
-        <motion.h1
-          variants={stagger}
-          initial="hidden"
-          animate="show"
-          className="font-serif font-light leading-[1.2] tracking-tight text-cream text-5xl md:text-6xl lg:text-7xl"
-        >
-          <span className="block overflow-hidden pb-2">
-            <motion.span variants={line} className="block italic">Elevating</motion.span>
-          </span>
-          <span className="block overflow-hidden pb-2">
-            <motion.span variants={line} className="block">Spaces.</motion.span>
-          </span>
-          <span className="block overflow-hidden pb-2">
-            <motion.span variants={line} className="block italic text-bronze">Refining</motion.span>
-          </span>
-          <span className="block overflow-hidden pb-2">
-            <motion.span variants={line} className="block">Lifestyles.</motion.span>
-          </span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.4, duration: 1 }}
-          className="mt-10 md:mt-14 max-w-md text-sm md:text-base font-light text-cream/70 text-balance leading-relaxed"
-        >
-          A boutique studio crafting bespoke interiors and complete turnkey builds
-          for residential, commercial and hospitality clients nationwide.
-        </motion.p>
-
-        <motion.button
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.7, duration: 1 }}
-          whileHover={{ scale: 1.04 }}
-          whileTap={{ scale: 0.98 }}
-          onClick={scrollToInquire}
-          className="btn-magnetic btn-glow mt-10 md:mt-12 bg-transparent text-cream border border-cream/30 hover:border-bronze hover:text-bronze"
-        >
-          Start Your Project
-          <span className="inline-block h-px w-8 bg-current transition-all duration-500 group-hover:w-14" />
-        </motion.button>
+const Hero = () => (
+  <section aria-labelledby="hero-title" className="pb-16 pt-8 md:pb-24 md:pt-12">
+    <div className="shell grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="lg:col-span-5">
+        <h1 id="hero-title" className="display rise">
+          Interiors designed and built, shell to keys
+        </h1>
+        <p className="lede rise rise-2 mt-6">
+          A Noida studio for homes, workplaces and hospitality across Delhi NCR.
+        </p>
+        <div className="rise rise-3 mt-10 flex flex-col gap-3 sm:flex-row">
+          <Link to="/contact" className="btn btn-primary">Book a free consultation</Link>
+          <Link to="/gallery" className="btn btn-secondary">See our work</Link>
+        </div>
+        {/* TODO(confirm): both figures came from the old site; keep only if true */}
+        <dl className="mt-12 grid max-w-sm grid-cols-2 gap-6 border-t border-ink/10 pt-6">
+          <div>
+            <dt className="text-sm text-ink-3">Practising since</dt>
+            <dd className="mt-1 font-serif text-serif-md leading-none lining-nums tabular-nums">2014</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-ink-3">Projects delivered</dt>
+            <dd className="mt-1 font-serif text-serif-md leading-none lining-nums tabular-nums">150+</dd>
+          </div>
+        </dl>
       </div>
 
-      {/* Bottom row */}
-      <div className="absolute bottom-6 left-0 right-0 z-10 flex items-center justify-between px-6 md:px-12 text-[10px] md:text-xs uppercase tracking-[0.3em] text-cream/50">
-        <span className="hidden md:block">(01) — Architecture of Living</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-          className="flex items-center gap-2 mx-auto md:mx-0"
-        >
-          <span>Scroll</span>
-          <ArrowDown className="h-3 w-3" />
-        </motion.div>
-        <span className="hidden md:block">150+ Projects Delivered Nationwide</span>
-      </div>
-    </section>
-  );
-};
+      <figure className="lg:col-span-7">
+        <div className="overflow-hidden rounded-2xl">
+          <img
+            src={hero.src}
+            alt={hero.title}
+            width={1600}
+            height={982}
+            loading="eager"
+            className="photo aspect-[4/3] lg:aspect-[1600/1180]"
+          />
+        </div>
+        <figcaption className="mt-3 flex justify-between gap-4 text-sm text-ink-3">
+          <span>{hero.title}</span>
+          <Link to="/gallery" className="text-ink-2 transition-colors duration-150 hover:text-ink">All projects</Link>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+);
 
 export default Hero;

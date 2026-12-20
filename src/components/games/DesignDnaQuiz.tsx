@@ -42,12 +42,12 @@ const axisBlurb: Record<Axis, string> = {
 };
 
 const axisToProjectKeys: Record<Axis, string[]> = {
-  minimal: ['a5', 'office1', 'office2'],
-  warm: ['livingDining', 'a1'],
-  bold: ['livingArch', 'a4'],
-  classical: ['livingArch', 'a1', 'a4'],
-  monochrome: ['a5', 'office2'],
-  opulent: ['livingArch', 'a1', 'livingDining'],
+  minimal: ['a5', 'office-1', 'office-2'],
+  warm: ['living-dining', 'a1'],
+  bold: ['living-arch', 'a4'],
+  classical: ['living-arch', 'a1', 'a4'],
+  monochrome: ['a5', 'office-2'],
+  opulent: ['living-arch', 'a1', 'living-dining'],
 };
 
 interface Props {
@@ -149,7 +149,7 @@ const DesignDnaQuiz = ({ onClose }: Props) => {
         <div className="p-6 md:p-10">
           {/* Progress ring / bar */}
           <div className="flex items-center gap-4 mb-6">
-            <span className="text-[10px] uppercase tracking-[0.4em] text-bronze tabular-nums">
+            <span className="text-[10px] text-bronze lining-nums tabular-nums">
               {String(index + 1).padStart(2, '0')} / {String(cards.length).padStart(2, '0')}
             </span>
             <div className="h-px flex-1 bg-charcoal/15 relative overflow-hidden">
@@ -160,7 +160,7 @@ const DesignDnaQuiz = ({ onClose }: Props) => {
                 className="absolute inset-y-0 left-0 bg-bronze"
               />
             </div>
-            <span className="text-[10px] uppercase tracking-[0.3em] text-charcoal/50 hidden md:inline">
+            <span className="text-[10px] text-charcoal/50 hidden md:inline">
               Swipe / tap
             </span>
           </div>
@@ -168,7 +168,7 @@ const DesignDnaQuiz = ({ onClose }: Props) => {
           <h3 className="font-serif font-light leading-[1.15] text-2xl md:text-3xl">
             Does this feel like <span className="italic">home</span>?
           </h3>
-          <p className="mt-2 text-xs uppercase tracking-[0.3em] text-charcoal/50">
+          <p className="mt-2 text-xs text-charcoal/50">
             Trust your gut — no wrong answers
           </p>
 
@@ -201,7 +201,7 @@ const DesignDnaQuiz = ({ onClose }: Props) => {
                         className="h-full w-full object-cover pointer-events-none select-none"
                       />
                       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/85 to-transparent p-5 pt-16">
-                        <span className="text-[10px] uppercase tracking-[0.3em] text-bronze">
+                        <span className="text-[10px] text-bronze">
                           Mood
                         </span>
                         <p className="mt-1 font-serif italic text-cream text-lg md:text-xl">
@@ -213,13 +213,13 @@ const DesignDnaQuiz = ({ onClose }: Props) => {
                         <>
                           <motion.div
                             style={{ opacity: likeOpacity }}
-                            className="absolute top-6 left-6 border-2 border-bronze px-3 py-1 text-[11px] uppercase tracking-[0.3em] text-bronze bg-cream/90"
+                            className="absolute top-6 left-6 border-2 border-bronze px-3 py-1 text-[11px] text-bronze bg-cream/90"
                           >
                             Love
                           </motion.div>
                           <motion.div
                             style={{ opacity: passOpacity }}
-                            className="absolute top-6 right-6 border-2 border-cream px-3 py-1 text-[11px] uppercase tracking-[0.3em] text-cream bg-charcoal/70"
+                            className="absolute top-6 right-6 border-2 border-cream px-3 py-1 text-[11px] text-cream bg-charcoal/70"
                           >
                             Pass
                           </motion.div>
@@ -240,7 +240,7 @@ const DesignDnaQuiz = ({ onClose }: Props) => {
             >
               <X className="h-5 w-5" />
             </button>
-            <span className="text-[10px] uppercase tracking-[0.3em] text-charcoal/40">
+            <span className="text-[10px] text-charcoal/40">
               Swipe left · pass · right · love
             </span>
             <button
@@ -270,7 +270,7 @@ const DesignDnaQuiz = ({ onClose }: Props) => {
             </div>
 
             <div className="relative p-8 md:p-12 text-cream">
-              <span className="text-[10px] uppercase tracking-[0.4em] text-bronze">
+              <span className="text-[10px] text-bronze">
                 Your Design DNA
               </span>
               <motion.h3
@@ -287,10 +287,10 @@ const DesignDnaQuiz = ({ onClose }: Props) => {
                 transition={{ delay: 0.5, duration: 0.6 }}
                 className="mt-4 flex items-baseline gap-4"
               >
-                <span className="font-serif text-3xl text-bronze tabular-nums">
+                <span className="font-serif text-3xl text-bronze lining-nums tabular-nums">
                   {result.pct}%
                 </span>
-                <span className="text-[11px] uppercase tracking-[0.3em] text-cream/70">
+                <span className="text-[11px] text-cream/70">
                   accented by {result.secondaryLabel}
                 </span>
               </motion.div>
@@ -300,7 +300,7 @@ const DesignDnaQuiz = ({ onClose }: Props) => {
 
               {result.matched.length > 0 && (
                 <div className="mt-8">
-                  <span className="text-[10px] uppercase tracking-[0.3em] text-cream/60">
+                  <span className="text-[10px] text-cream/60">
                     Projects that match your DNA
                   </span>
                   <div className="mt-3 grid grid-cols-3 gap-2">
@@ -320,7 +320,7 @@ const DesignDnaQuiz = ({ onClose }: Props) => {
 
               {/* Perk unlock */}
               <div className="mt-8 border border-bronze/40 bg-charcoal/40 p-4">
-                <div className="flex items-center gap-2 text-bronze text-[10px] uppercase tracking-[0.3em]">
+                <div className="flex items-center gap-2 text-bronze text-[10px]">
                   <Check className="h-3.5 w-3.5" /> Perk unlocked
                 </div>
                 <p className="mt-2 text-sm text-cream/85">
@@ -331,14 +331,14 @@ const DesignDnaQuiz = ({ onClose }: Props) => {
               <div className="mt-6 flex flex-wrap gap-3">
                 <button
                   onClick={openWhatsapp}
-                  className="inline-flex items-center gap-2 bg-bronze text-charcoal px-5 py-3 text-[11px] uppercase tracking-[0.3em] hover:bg-cream transition-colors"
+                  className="inline-flex items-center gap-2 bg-bronze text-charcoal px-5 py-3 text-[11px] hover:bg-cream transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" />
                   Discuss with Aarav
                 </button>
                 <button
                   onClick={downloadPoster}
-                  className="inline-flex items-center gap-2 border border-cream/50 px-5 py-3 text-[11px] uppercase tracking-[0.3em] hover:border-cream hover:bg-cream/10 transition-colors"
+                  className="inline-flex items-center gap-2 border border-cream/50 px-5 py-3 text-[11px] hover:border-cream hover:bg-cream/10 transition-colors"
                 >
                   <Download className="h-4 w-4" />
                   Download poster
@@ -349,7 +349,7 @@ const DesignDnaQuiz = ({ onClose }: Props) => {
                     setScores({ minimal: 0, warm: 0, bold: 0, classical: 0, monochrome: 0, opulent: 0 });
                     x.set(0);
                   }}
-                  className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.3em] text-cream/60 hover:text-cream px-2 py-3"
+                  className="inline-flex items-center gap-2 text-[11px] text-cream/60 hover:text-cream px-2 py-3"
                 >
                   <RotateCw className="h-3.5 w-3.5" /> Retake
                 </button>

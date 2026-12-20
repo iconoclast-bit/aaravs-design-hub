@@ -118,7 +118,7 @@ const SpotTheDetail = ({ onClose }: Props) => {
       <div className="p-6 md:p-8 pb-4">
         <div className="flex items-center gap-2 text-bronze">
           <Sparkles className="h-3.5 w-3.5" />
-          <span className="text-[10px] uppercase tracking-[0.4em]">
+          <span className="text-[10px]">
             Spot the Detail
           </span>
         </div>
@@ -126,7 +126,7 @@ const SpotTheDetail = ({ onClose }: Props) => {
           <h3 className="font-serif italic font-light text-2xl md:text-3xl">
             {scene.title}
           </h3>
-          <span className="text-[11px] uppercase tracking-[0.3em] text-charcoal/60 tabular-nums">
+          <span className="text-[11px] text-charcoal/60 tabular-nums">
             {totalFound} / {totalHotspots} details found
           </span>
         </div>
@@ -157,7 +157,7 @@ const SpotTheDetail = ({ onClose }: Props) => {
                   <span className="absolute inline-flex h-full w-full rounded-full bg-bronze/60 animate-ping" />
                 )}
                 <span
-                  className={`relative h-3 w-3 rounded-full border transition-all ${
+                  className={`relative h-3 w-3 rounded-full border transition-colors ${
                     isFound
                       ? 'bg-bronze border-bronze scale-110'
                       : 'bg-cream/90 border-bronze group-hover:scale-125'
@@ -174,7 +174,7 @@ const SpotTheDetail = ({ onClose }: Props) => {
                     onClick={(e) => e.stopPropagation()}
                     className="absolute left-1/2 top-6 z-20 -translate-x-1/2 w-[220px] bg-charcoal text-cream p-3 shadow-xl border border-bronze/40"
                   >
-                    <p className="text-[10px] uppercase tracking-[0.3em] text-bronze">
+                    <p className="text-[10px] text-bronze">
                       {h.title}
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-cream/85 font-serif italic">
@@ -191,16 +191,16 @@ const SpotTheDetail = ({ onClose }: Props) => {
       <div className="flex items-center justify-between p-6 md:p-8 pt-4">
         <button
           onClick={prevScene}
-          className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.3em] text-charcoal/60 hover:text-charcoal transition-colors"
+          className="inline-flex items-center gap-2 text-[11px] text-charcoal/60 hover:text-charcoal transition-colors"
         >
           <ChevronLeft className="h-4 w-4" /> Prev room
         </button>
-        <span className="text-[10px] uppercase tracking-[0.3em] text-charcoal/45 tabular-nums">
+        <span className="text-[10px] text-charcoal/45 tabular-nums">
           Room {sceneIndex + 1} / {scenes.length}
         </span>
         <button
           onClick={nextScene}
-          className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.3em] text-charcoal/60 hover:text-charcoal transition-colors"
+          className="inline-flex items-center gap-2 text-[11px] text-charcoal/60 hover:text-charcoal transition-colors"
         >
           Next room <ChevronRight className="h-4 w-4" />
         </button>
@@ -214,7 +214,7 @@ const SpotTheDetail = ({ onClose }: Props) => {
             transition={{ duration: 0.6 }}
             className="mx-6 md:mx-8 mb-6 md:mb-8 border border-bronze/40 bg-charcoal text-cream p-5"
           >
-            <div className="flex items-center gap-2 text-bronze text-[10px] uppercase tracking-[0.3em]">
+            <div className="flex items-center gap-2 text-bronze text-[10px]">
               <Check className="h-3.5 w-3.5" /> Perk unlocked
             </div>
             <p className="mt-2 font-serif italic text-lg">
@@ -222,7 +222,7 @@ const SpotTheDetail = ({ onClose }: Props) => {
             </p>
             <button
               onClick={openWhatsapp}
-              className="mt-4 inline-flex items-center gap-2 bg-bronze text-charcoal px-5 py-3 text-[11px] uppercase tracking-[0.3em] hover:bg-cream transition-colors"
+              className="mt-4 inline-flex items-center gap-2 bg-bronze text-charcoal px-5 py-3 text-[11px] hover:bg-cream transition-colors"
             >
               <MessageCircle className="h-4 w-4" />
               Request the private gallery
