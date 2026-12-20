@@ -21,6 +21,8 @@ export const isIntroActive = () => introActive;
 export const shouldPlayIntro = () => {
   if (typeof window === 'undefined') return false;
   if (window.matchMedia(MOTION.media.reduce).matches) return false;
+  // Arriving on a #section link: take them straight there, no entry.
+  if (window.location.hash) return false;
   try {
     return sessionStorage.getItem(KEY) !== '1';
   } catch {

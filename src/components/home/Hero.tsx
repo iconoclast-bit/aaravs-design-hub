@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { Camera } from 'lucide-react';
 import { projectByKey } from '@/assets/portfolio';
 import { gsap, ScrollTrigger } from '@/lib/motion/gsap';
 import { MOTION } from '@/lib/motion/config';
@@ -167,6 +168,14 @@ const Hero = () => {
               </dd>
             </div>
           </dl>
+          <Link
+            data-fadeup
+            to="/#live-updates"
+            className="mt-6 inline-flex items-center gap-2 text-sm text-ink-2 transition-colors duration-150 hover:text-ink"
+          >
+            <Camera className="h-4 w-4 text-bronze-ink" strokeWidth={1.5} aria-hidden="true" />
+            Daily photo updates from your site, approved by Aarav
+          </Link>
         </div>
 
         <figure className="relative lg:col-span-6">

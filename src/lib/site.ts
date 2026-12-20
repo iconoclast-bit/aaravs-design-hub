@@ -25,6 +25,7 @@ export const DEFAULT_WHATSAPP_TEXT =
 export const NAV = [
   { title: 'Work', path: '/gallery' },
   { title: 'Services', path: '/services' },
+  { title: 'Live Updates', path: '/#live-updates' },
   { title: 'About', path: '/about' },
   { title: 'Contact', path: '/contact' },
 ];
