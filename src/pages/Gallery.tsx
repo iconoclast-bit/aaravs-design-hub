@@ -11,6 +11,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { drive } from '@/assets/drive';
+import { usePageMeta } from '@/hooks/use-page-meta';
 
 const projects = [
   {
@@ -98,6 +99,11 @@ const projects = [
 const categories = ['All', 'Residential', 'Commercial', 'Hospitality'];
 
 const Gallery = () => {
+  usePageMeta(
+    'Interior Design Portfolio | Design by Aarav',
+    'See completed interior design projects by Design by Aarav: living rooms, bedrooms, kitchens, offices and more across Noida, Delhi, Mumbai and Pune.',
+    '/gallery',
+  );
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
 
