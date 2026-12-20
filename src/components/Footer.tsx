@@ -31,6 +31,11 @@ const Footer = () => (
           <li><a href={telHref} className="tabular-nums transition-colors duration-150 hover:text-night-ink">{STUDIO.phoneDisplay}</a></li>
           <li><a href={mailHref} className="break-words transition-colors duration-150 hover:text-night-ink">{STUDIO.email}</a></li>
         </ul>
+        <h2 className="mt-8 font-sans text-sm font-medium text-night-ink">Follow</h2>
+        <ul className="mt-4 space-y-2 text-night-ink-2">
+          <li><a href={STUDIO.instagram} target="_blank" rel="noopener noreferrer" className="transition-colors duration-150 hover:text-night-ink">Instagram</a></li>
+          <li><a href={STUDIO.facebook} target="_blank" rel="noopener noreferrer" className="transition-colors duration-150 hover:text-night-ink">Facebook</a></li>
+        </ul>
       </div>
 
       <div className="md:col-span-2">

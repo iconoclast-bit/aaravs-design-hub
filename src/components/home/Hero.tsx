@@ -17,7 +17,6 @@ const Hero = () => (
           <Link to="/contact" className="btn btn-primary">Book a free consultation</Link>
           <Link to="/gallery" className="btn btn-secondary">See our work</Link>
         </div>
-        {/* TODO(confirm): both figures came from the old site; keep only if true */}
         <dl className="mt-12 grid max-w-sm grid-cols-2 gap-6 border-t border-ink/10 pt-6">
           <div>
             <dt className="text-sm text-ink-3">Practising since</dt>

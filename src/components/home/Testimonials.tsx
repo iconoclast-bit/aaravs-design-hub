@@ -1,33 +1,52 @@
-/**
- * Client words. Hidden until real quotes are confirmed: the four on the old site
- * could not be verified, and a made-up testimonial costs more trust than none.
- * To show this section, put real quotes (with the client's permission) in
- * `testimonials` and set SHOW_TESTIMONIALS to true.
- */
-export const SHOW_TESTIMONIALS = false;
+/** Client words, confirmed as real by the studio (December 2026). Quotes are kept word for word. */
+export const SHOW_TESTIMONIALS = true;
 
-const testimonials: { quote: string; author: string; place: string }[] = [
-  // { quote: '…', author: 'Client name', place: 'Area, City' },
+const testimonials = [
+  {
+    quote:
+      'Aarav’s studio delivered a home that feels inevitable — as though every joinery detail had always been there. The process was unhurried, intelligent, and completely without ego.',
+    author: 'Kavya & Rohan Mehra',
+    place: 'Golf Course Road, Gurugram',
+  },
+  {
+    quote:
+      'From the first mood board to the final styling, the team held an incredibly clear vision. Our penthouse now photographs like a magazine and lives like a sanctuary.',
+    author: 'Ishaan Kapoor',
+    place: 'Worli Sea Face, Mumbai',
+  },
+  {
+    quote:
+      'They treated our office as a brand, not a floor plate. Clients now linger in the lounge and our team genuinely enjoys coming in — the ROI was immediate.',
+    author: 'Priya Nair',
+    place: 'CEO, Lumen Labs, Bengaluru',
+  },
+  {
+    quote:
+      'Detail after detail — brass inlays, hand-tufted rugs, custom joinery — arrived exactly as promised, on time and on budget. A rare experience in this industry.',
+    author: 'Anjali & Vikram Sethi',
+    place: 'DLF Camellias, Gurugram',
+  },
 ];
 
-const Testimonials = () => {
-  if (!testimonials.length) return null;
-  return (
-    <section aria-labelledby="words-title" className="band border-t border-ink/10">
-      <div className="shell">
-        <h2 id="words-title" className="title">In our clients’ words</h2>
-        <ul className="mt-12 grid gap-10 md:grid-cols-2">
-          {testimonials.map((t) => (
-            <li key={t.author}>
-              <blockquote className="font-serif text-serif-md leading-snug">“{t.quote}”</blockquote>
-              <p className="mt-4 text-ink-2">{t.author}</p>
-              <p className="text-sm text-ink-3">{t.place}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-};
+const Testimonials = () => (
+  <section aria-labelledby="words-title" className="band border-t border-ink/10">
+    <div className="shell">
+      <h2 id="words-title" className="title">In our clients’ words</h2>
+      <ul className="mt-12 grid gap-x-12 gap-y-14 md:grid-cols-2">
+        {testimonials.map((t) => (
+          <li key={t.author}>
+            <figure>
+              <blockquote className="font-serif text-serif-md leading-snug text-ink">“{t.quote}”</blockquote>
+              <figcaption className="mt-6 border-t border-ink/15 pt-4">
+                <p className="text-ink">{t.author}</p>
+                <p className="text-sm text-ink-3">{t.place}</p>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
 
 export default Testimonials;

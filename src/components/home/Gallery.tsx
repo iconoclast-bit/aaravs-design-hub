@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { projects, projectByKey } from '@/assets/portfolio';
+import { projects, projectByKey, projectMeta } from '@/assets/portfolio';
 
 const picks = ['a1', 'd4', 'office-2', 'd5', 'office-1'].map(projectByKey);
 
@@ -15,7 +15,7 @@ const Tile = ({ p, className = '', aspect }: { p: (typeof picks)[number]; classN
       />
     </div>
     <p className="mt-3 text-nav text-ink">{p.title}</p>
-    <p className="text-sm text-ink-3">{p.category}</p>
+    <p className="text-sm text-ink-3">{projectMeta(p)}</p>
   </Link>
 );
 

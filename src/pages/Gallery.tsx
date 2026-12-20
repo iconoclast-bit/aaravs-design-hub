@@ -4,10 +4,10 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import Layout from '@/components/Layout';
 import CtaBand from '@/components/CtaBand';
-import { projects, type Category } from '@/assets/portfolio';
+import { projects, projectMeta, type Category } from '@/assets/portfolio';
 import { usePageMeta } from '@/hooks/use-page-meta';
 
-const FILTERS: ('All' | Category)[] = ['All', 'Homes', 'Workspaces'];
+const FILTERS: ('All' | Category)[] = ['All', 'Homes', 'Workspaces', 'Hospitality'];
 
 const Gallery = () => {
   usePageMeta(
@@ -103,7 +103,7 @@ const Gallery = () => {
                 <span className="mt-3 block text-nav text-ink underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-150 group-hover:decoration-ink/40">
                   {p.title}
                 </span>
-                <span className="block text-sm text-ink-3">{p.category}</span>
+                <span className="block text-sm text-ink-3">{projectMeta(p)}</span>
               </button>
             </li>
           ))}
@@ -152,7 +152,8 @@ const Gallery = () => {
                 <div className="mx-auto grid w-full max-w-[1280px] gap-4 px-4 py-5 md:grid-cols-[1fr_auto] md:items-end md:px-6">
                   <div>
                     <DialogPrimitive.Title className="font-serif text-serif-md leading-tight">{current.title}</DialogPrimitive.Title>
-                    <p id="lightbox-note" className="mt-1 max-w-2xl text-night-ink-2">{current.note}</p>
+                    <p className="mt-1 text-sm text-night-ink-2">{projectMeta(current)}</p>
+                    <p id="lightbox-note" className="mt-2 max-w-2xl text-night-ink-2">{current.note}</p>
                   </div>
                   <div className="flex gap-3">
                     {index >= 0 && shown.length > 1 && (
@@ -162,7 +163,7 @@ const Gallery = () => {
                       </div>
                     )}
                     <Link
-                      to={`/contact?type=${current.category === 'Homes' ? 'residential' : 'commercial'}`}
+                      to={`/contact?type=${{ Homes: 'residential', Workspaces: 'commercial', Hospitality: 'hospitality' }[current.category]}`}
                       className="btn btn-night flex-1 md:flex-none"
                     >
                       Enquire about a space like this

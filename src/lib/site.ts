@@ -4,8 +4,9 @@ export const STUDIO = {
   phoneDisplay: '+91 95997 65044',
   phoneTel: '+919599765044',
   whatsapp: '919599765044',
-  // TODO(confirm): the site is on designbyaarav.in but this address is on .com
-  email: 'studio@designbyaarav.com',
+  email: 'info@designbyaarav.in',
+  instagram: 'https://www.instagram.com/designbyaarav/',
+  facebook: 'https://www.facebook.com/profile.php?id=100090804632092',
   addressLine: 'Sector 62, Noida 201309',
   region: 'Uttar Pradesh, India',
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sector+62+Noida+201309',

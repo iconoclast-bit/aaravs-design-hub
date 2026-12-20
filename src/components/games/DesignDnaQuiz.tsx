@@ -375,7 +375,7 @@ function buildPosterSvg(label: string, pct: number, secondary: string): string {
     <text x="60" y="440" font-size="120" fill="#B08D57" font-weight="300">${pct}%</text>
     <text x="60" y="500" font-size="22" letter-spacing="4" fill="#f9f6f0" opacity="0.7">ACCENTED BY ${escapeXml(secondary.toUpperCase())}</text>
     <text x="60" y="${h - 140}" font-size="18" letter-spacing="4" fill="#B08D57">A SIGNATURE, NOT A STYLE</text>
-    <text x="60" y="${h - 100}" font-size="16" letter-spacing="3" opacity="0.6">designbyaarav.com · +91 95997 65044</text>
+    <text x="60" y="${h - 100}" font-size="16" letter-spacing="3" opacity="0.6">designbyaarav.in · +91 95997 65044</text>
   </g>
 </svg>`;
 }

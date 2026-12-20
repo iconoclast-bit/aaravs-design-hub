@@ -28,11 +28,11 @@ Palette: warm paper ramp (`--paper`, `--ink`, `--ink-2`, `--ink-3`), a night ram
 - **Astryx**: its contact-form pattern (pill choices instead of dropdowns, one submit) shaped the enquiry form. The library itself is not installed.
 - **hairline-create**: `design/hairline/fitout.js`, a room whose furniture sets down where it belongs. Rebuild the site copy with `node design/hairline/build-embed.mjs fitout`.
 
-## Open questions for the owner
+## Answered by the owner (December 2026)
 
-1. Testimonials are hidden (`SHOW_TESTIMONIALS` in `src/components/home/Testimonials.tsx`). Add real quotes to show them.
-2. "Since 2014" and "150+ projects" in the hero came from the old site. Confirm or remove.
-3. Project locations and years were dropped from the gallery because they could not be confirmed. Add them in `src/assets/portfolio/index.ts` if you want them shown.
-4. The email is `studio@designbyaarav.com` on a `.in` site. Confirm it receives mail (`src/lib/site.ts`).
-5. The logo file reads "CUNSULTANT"; the site now uses only its A/G monogram with the name set in type.
-6. Social links: add the real Instagram or other profiles and they can go back in the footer.
+1. The four testimonials on the old site are real; they are back on the home page, word for word.
+2. "Since 2014" and "150+ projects" are accurate.
+3. Project locations and years are back in the gallery, and Hospitality is a filter again.
+4. The email is `info@designbyaarav.in` (also in the page schema).
+5. The logo typo is fixed in `public/images/brand/logo-full.png` (the original upload is untouched). The site header still uses the A/G monogram with the name set in type.
+6. Instagram and Facebook links are in the footer and the page schema.
