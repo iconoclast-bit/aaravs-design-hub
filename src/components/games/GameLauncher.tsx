@@ -66,7 +66,7 @@ const GameLauncher = () => {
     if (typeof window === 'undefined') return;
     const seen = window.localStorage.getItem(HINT_STORAGE);
     if (seen || hasPlayed) return;
-    const showTimer = setTimeout(() => setShowHint(true), 4000);
+    const showTimer = setTimeout(() => setShowHint(true), 9000);
     const hideTimer = setTimeout(() => {
       setShowHint(false);
       window.localStorage.setItem(HINT_STORAGE, '1');
@@ -99,7 +99,7 @@ const GameLauncher = () => {
   return (
     <>
       {/* Floating trigger cluster */}
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+      <div className="fixed bottom-24 right-4 z-30 flex flex-col items-end gap-3 lg:bottom-6 lg:right-6">
         {/* First-visit hint bubble */}
         <AnimatePresence>
           {showHint && !open && (
@@ -112,10 +112,10 @@ const GameLauncher = () => {
               className="relative max-w-[260px] bg-cream text-charcoal border border-bronze/40 pl-4 pr-8 py-3 shadow-2xl text-left group"
             >
               <span className="absolute -bottom-1.5 right-8 h-3 w-3 bg-cream border-b border-r border-bronze/40 rotate-45" />
-              <span className="text-[9px] uppercase tracking-[0.35em] text-bronze">
+              <span className="text-[9px] text-bronze">
                 Interactive studio
               </span>
-              <p className="mt-1 font-serif italic text-[15px] leading-snug">
+              <p className="mt-1 font-serif italic text-nav leading-snug">
                 Four experiences. Each unlocks a real perk.
               </p>
               <span
@@ -140,26 +140,15 @@ const GameLauncher = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.2, duration: 0.8 }}
           onClick={openLauncher}
-          whileHover={{ scale: 1.04 }}
-          whileTap={{ scale: 0.97 }}
-          className="relative group flex items-center gap-2 rounded-full bg-charcoal text-cream border border-bronze/60 pl-4 pr-5 py-3 text-[11px] uppercase tracking-[0.25em] shadow-2xl hover:bg-bronze hover:text-charcoal transition-colors"
+          whileTap={{ scale: 0.98 }}
+          className="relative group flex h-11 items-center gap-2 rounded-lg bg-night text-night-ink border border-night-ink/15 px-4 text-sm shadow-[0_8px_24px_rgba(0,0,0,0.12)] hover:bg-night-raised transition-colors"
           aria-label="Open interactive experiences"
         >
-          {/* Slow bronze halo — only until the user has engaged */}
-          {!hasPlayed && (
-            <>
-              <span className="absolute inset-0 rounded-full border border-bronze/50 animate-ping [animation-duration:2.6s] pointer-events-none" />
-              <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-bronze opacity-70 animate-ping" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-bronze" />
-              </span>
-            </>
-          )}
-          <Gamepad2 className="h-4 w-4 text-bronze group-hover:text-charcoal transition-colors" />
-          <span className="hidden sm:inline">Play &amp; Discover</span>
-          <span className="sm:hidden">Play</span>
+          <Gamepad2 className="h-4 w-4 text-bronze" strokeWidth={1.5} />
+          <span className="hidden sm:inline">Find your style</span>
+          <span className="sm:hidden">Style</span>
           {unlockedCount > 0 && (
-            <span className="ml-1 rounded-full bg-bronze text-charcoal group-hover:bg-charcoal group-hover:text-bronze h-5 min-w-[20px] px-1 flex items-center justify-center text-[10px] tabular-nums">
+            <span className="ml-1 text-night-ink-2 text-xs lining-nums tabular-nums">
               {unlockedCount}
             </span>
           )}
@@ -196,7 +185,7 @@ const GameLauncher = () => {
                   <div className="p-8 md:p-12">
                     <div className="flex items-center gap-2 text-bronze">
                       <Sparkles className="h-4 w-4" />
-                      <span className="text-[10px] uppercase tracking-[0.4em]">
+                      <span className="text-[10px]">
                         Interactive Studio
                       </span>
                     </div>
@@ -218,7 +207,7 @@ const GameLauncher = () => {
                               onClick={() => setView(g.id)}
                               className="group w-full flex items-start md:items-center gap-4 py-5 text-left transition-colors hover:bg-charcoal/[0.03]"
                             >
-                              <span className="font-serif italic text-bronze text-xl tabular-nums w-8 shrink-0 pt-0.5 md:pt-0">
+                              <span className="font-serif italic text-bronze text-xl lining-nums tabular-nums w-8 shrink-0 pt-0.5 md:pt-0">
                                 {g.index}
                               </span>
                               <div className="flex-1 min-w-0">
@@ -227,11 +216,11 @@ const GameLauncher = () => {
                                     {g.title}
                                   </h3>
                                   {unlocked ? (
-                                    <span className="inline-flex items-center gap-1 border border-bronze text-bronze px-2 py-0.5 text-[9px] uppercase tracking-[0.3em]">
+                                    <span className="inline-flex items-center gap-1 border border-bronze text-bronze px-2 py-0.5 text-[9px]">
                                       <Check className="h-3 w-3" /> Perk
                                     </span>
                                   ) : (
-                                    <span className="inline-flex items-center gap-1 border border-charcoal/25 text-charcoal/55 px-2 py-0.5 text-[9px] uppercase tracking-[0.3em]">
+                                    <span className="inline-flex items-center gap-1 border border-charcoal/25 text-charcoal/55 px-2 py-0.5 text-[9px]">
                                       <Lock className="h-3 w-3" /> Locked
                                     </span>
                                   )}
@@ -239,11 +228,11 @@ const GameLauncher = () => {
                                 <p className="mt-1 text-sm text-charcoal/60">
                                   {g.subtitle}
                                 </p>
-                                <p className="mt-1 text-[10px] uppercase tracking-[0.3em] text-bronze/80">
+                                <p className="mt-1 text-[10px] text-bronze/80">
                                   Unlocks · {g.perk}
                                 </p>
                               </div>
-                              <span className="hidden md:inline-block text-[11px] uppercase tracking-[0.3em] text-charcoal/50 group-hover:text-charcoal transition-colors">
+                              <span className="hidden md:inline-block text-[11px] text-charcoal/50 group-hover:text-charcoal transition-colors">
                                 {unlocked ? 'Replay' : 'Play'} →
                               </span>
                             </button>

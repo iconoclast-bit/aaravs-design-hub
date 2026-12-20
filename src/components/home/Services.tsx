@@ -1,119 +1,41 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { portfolio } from '@/assets/portfolio';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { services } from '@/lib/services';
+import SplitWords from '@/components/motion/SplitWords';
 
-const services = [
-  {
-    number: '01',
-    title: 'Residential Interior',
-    tag: 'Homes & Apartments',
-    image: portfolio.a1,
-  },
-  {
-    number: '02',
-    title: 'Commercial Spaces',
-    tag: 'Offices & Retail',
-    image: portfolio.office1,
-  },
-  {
-    number: '03',
-    title: 'Complete Property Build',
-    tag: 'Turnkey Construction',
-    image: portfolio.a4,
-  },
-  {
-    number: '04',
-    title: 'Hospitality',
-    tag: 'Hotels & Restaurants',
-    image: portfolio.livingDining,
-  },
-];
-
-const Services = () => {
-  const [active, setActive] = useState<number | null>(null);
-
-  return (
-    <section className="relative bg-charcoal text-cream overflow-hidden">
-      {/* Cross-fading backgrounds */}
-      <div className="absolute inset-0 pointer-events-none">
-        <AnimatePresence>
-          {active !== null && (
-            <motion.div
-              key={services[active].image}
-              initial={{ opacity: 0, scale: 1.08 }}
-              animate={{ opacity: 0.35, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-0"
-            >
-              <img
-                src={services[active].image}
-                alt=""
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-charcoal/60" />
-            </motion.div>
-          )}
-        </AnimatePresence>
+const Services = () => (
+  <section aria-labelledby="services-title" className="band border-t border-ink/10">
+    <div className="shell">
+      <div className="grid gap-6 md:grid-cols-12">
+        <h2 id="services-title" data-reveal="words" className="title md:col-span-5"><SplitWords text="What we design" /></h2>
+        <p data-reveal className="lede md:col-span-6 md:col-start-7">
+          Pick the kind of space you have in mind. Each one can be design only, or designed and built by us end to end.
+        </p>
       </div>
 
-      <div className="relative z-10 section-padding">
-        <div className="container mx-auto">
-          <div className="flex items-baseline justify-between mb-16 md:mb-24">
-            <span className="text-[10px] uppercase tracking-[0.4em] text-cream/50">
-              (Services) — 04
-            </span>
-            <span className="text-[10px] uppercase tracking-[0.4em] text-cream/50">
-              Hover to explore
-            </span>
-          </div>
-
-          <ul
-            onMouseLeave={() => setActive(null)}
-            className="border-t border-cream/15"
-          >
-            {services.map((s, i) => (
-              <li
-                key={s.number}
-                onMouseEnter={() => setActive(i)}
-                className="group relative border-b border-cream/15"
-              >
-                <div className="flex items-center justify-between py-8 md:py-10 cursor-pointer transition-all duration-500">
-                  <div className="flex items-center gap-6 md:gap-12">
-                    <span className="text-xs md:text-sm text-cream/40 tabular-nums">
-                      {s.number}
-                    </span>
-                    <motion.h3
-                      className="font-serif font-light leading-none"
-                      style={{ fontSize: 'clamp(1.75rem, 5.5vw, 5rem)' }}
-                      animate={{
-                        x: active === i ? 24 : 0,
-                        color: active === i ? 'hsl(var(--bronze))' : 'hsl(var(--cream))',
-                        fontStyle: active === i ? 'italic' : 'normal',
-                      }}
-                      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      {s.title}
-                    </motion.h3>
-                  </div>
-                  <motion.span
-                    animate={{
-                      opacity: active === i ? 1 : 0.4,
-                      x: active === i ? -8 : 0,
-                    }}
-                    transition={{ duration: 0.5 }}
-                    className="hidden md:block text-[10px] uppercase tracking-[0.3em] text-cream/60"
-                  >
-                    {s.tag} →
-                  </motion.span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
-};
+      <ul data-reveal="stagger" className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        {services.map((s) => (
+          <li key={s.id}>
+            <Link to={`/services#${s.id}`} className="group block">
+              <div className="overflow-hidden rounded-xl">
+                <img
+                  src={s.image}
+                  alt={s.imageAlt}
+                  loading="lazy"
+                  className="photo aspect-[4/5] transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                />
+              </div>
+              <h3 className="mt-5 flex items-center justify-between gap-2 font-serif text-serif-md leading-tight">
+                {s.title}
+                <ArrowRight className="h-[18px] w-[18px] text-ink-3 transition-[transform,color] duration-150 group-hover:translate-x-1 group-hover:text-ink" strokeWidth={1.5} aria-hidden="true" />
+              </h3>
+              <p className="mt-2 text-ink-2">{s.short}</p>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
 
 export default Services;

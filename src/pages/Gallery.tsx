@@ -1,256 +1,181 @@
-import { useState } from 'react';
-import { Filter, Eye } from 'lucide-react';
+import { useCallback, useEffect, useMemo } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import * as DialogPrimitive from '@radix-ui/react-dialog';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import Layout from '@/components/Layout';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
-import { drive } from '@/assets/drive';
+import CtaBand from '@/components/CtaBand';
+import { projects, projectMeta, type Category } from '@/assets/portfolio';
 import { usePageMeta } from '@/hooks/use-page-meta';
 
-const projects = [
-  {
-    id: 1,
-    title: 'Modern Minimalist Apartment',
-    category: 'Residential',
-    location: 'Mumbai, India',
-    year: '2024',
-    image: drive.d20,
-    description: 'A sleek 1,200 sq ft apartment featuring clean lines, neutral tones, and smart storage solutions. The design maximizes natural light while maintaining a sophisticated urban aesthetic.',
-    features: ['Open floor plan', 'Smart home integration', 'Custom built-ins', 'Premium finishes']
-  },
-  {
-    id: 2,
-    title: 'Contemporary Office Space',
-    category: 'Commercial',
-    location: 'Bengaluru, India',
-    year: '2024',
-    image: drive.d11,
-    description: 'A tech company workspace designed to foster creativity and collaboration. Features flexible workstations, custom joinery, and acoustically tuned zones.',
-    features: ['Flexible workstations', 'Custom joinery', 'Acoustic design', 'Warm task lighting']
-  },
-  {
-    id: 3,
-    title: 'Luxury Villa Living Room',
-    category: 'Residential',
-    location: 'Gurugram, India',
-    year: '2023',
-    image: drive.d13,
-    description: 'Refined villa living and dining ensemble with sculptural lighting, layered textiles, and a curated art wall — a warm, ceremonial family space.',
-    features: ['Statement chandelier', 'Custom console', 'Layered textiles', 'Curated art wall']
-  },
-  {
-    id: 4,
-    title: 'Boutique Hotel Foyer',
-    category: 'Hospitality',
-    location: 'Goa, India',
-    year: '2023',
-    image: drive.d5,
-    description: 'Art Deco-inspired arrival experience with a sculpted staircase, marble flooring, and a bespoke dining vignette that anchors the lobby.',
-    features: ['Sculpted staircase', 'Marble flooring', 'Bespoke dining vignette', 'Ambient cove lighting']
-  },
-  {
-    id: 5,
-    title: 'Urban Loft Living',
-    category: 'Residential',
-    location: 'Delhi, India',
-    year: '2023',
-    image: drive.d4,
-    description: 'A generous open living zone with a slatted timber partition, deep lounge seating and a moody accent wall — cinematic yet livable.',
-    features: ['Slatted timber partition', 'Deep lounge seating', 'Moody accent wall', 'Layered lighting']
-  },
-  {
-    id: 6,
-    title: 'Corporate Trophy Lounge',
-    category: 'Commercial',
-    location: 'Hyderabad, India',
-    year: '2022',
-    image: drive.d9,
-    description: 'A brand-forward lounge with a custom display cabinet, saffron accent seating and a directional lighting scheme that frames every trophy and artefact.',
-    features: ['Custom display cabinet', 'Accent lounge seating', 'Directional lighting', 'Brand-led palette']
-  },
-  {
-    id: 7,
-    title: 'Serene Entryway Retreat',
-    category: 'Hospitality',
-    location: 'Rishikesh, India',
-    year: '2022',
-    image: drive.d6,
-    description: 'A calm arrival moment with a mirrored medallion, live planting and a hand-detailed console — set the tone for a restorative stay.',
-    features: ['Mirrored medallion', 'Live planting', 'Hand-detailed console', 'Natural stone flooring']
-  },
-  {
-    id: 8,
-    title: 'Executive Master Suite',
-    category: 'Residential',
-    location: 'Pune, India',
-    year: '2022',
-    image: drive.d3,
-    description: 'A hotel-inspired master bedroom featuring a tufted headboard, floral panelling and layered lighting for a restful, sophisticated retreat.',
-    features: ['Tufted headboard wall', 'Custom panelling', 'Layered bedside lighting', 'Bespoke wardrobe']
-  }
-];
-
-const categories = ['All', 'Residential', 'Commercial', 'Hospitality'];
+const FILTERS: ('All' | Category)[] = ['All', 'Homes', 'Workspaces', 'Hospitality'];
 
 const Gallery = () => {
   usePageMeta(
     'Interior Design Portfolio | Design by Aarav',
-    'See completed interior design projects by Design by Aarav: living rooms, bedrooms, kitchens, offices and more across Noida, Delhi, Mumbai and Pune.',
+    'Living rooms, bedrooms, foyers, offices and cabins designed by Design by Aarav, an interior design studio in Noida serving Delhi NCR.',
     '/gallery',
   );
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
+  const [params, setParams] = useSearchParams();
+  const filter = (FILTERS.find((f) => f === params.get('show')) ?? 'All') as (typeof FILTERS)[number];
+  const openKey = params.get('project');
 
-  const filteredProjects = selectedCategory === 'All' 
-    ? projects 
-    : projects.filter(project => project.category === selectedCategory);
+  const shown = useMemo(
+    () => (filter === 'All' ? projects : projects.filter((p) => p.category === filter)),
+    [filter],
+  );
+  const index = shown.findIndex((p) => p.key === openKey);
+  const current = index >= 0 ? shown[index] : projects.find((p) => p.key === openKey);
+
+  const update = useCallback(
+    (next: { show?: string; project?: string | null }) => {
+      const p = new URLSearchParams(params);
+      if (next.show !== undefined) (next.show === 'All' ? p.delete('show') : p.set('show', next.show));
+      if (next.project !== undefined) (next.project ? p.set('project', next.project) : p.delete('project'));
+      setParams(p, { replace: true });
+    },
+    [params, setParams],
+  );
+
+  const step = useCallback(
+    (d: number) => {
+      if (index < 0) return;
+      update({ project: shown[(index + d + shown.length) % shown.length].key });
+    },
+    [index, shown, update],
+  );
+
+  useEffect(() => {
+    if (!current) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [current, step]);
 
   return (
     <Layout>
-      {/* Hero Section */}
-      <section className="section-padding bg-background pt-32">
-        <div className="container mx-auto text-center">
-          <h1 className="text-4xl md:text-6xl font-serif mb-6 animate-fade-up">
-            Our Portfolio
-          </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto mb-8 animate-fade-up animate-delay-200">
-            Explore our collection of meticulously crafted spaces that showcase our design philosophy and attention to detail
+      <section className="pb-10 pt-12 md:pt-20">
+        <div className="shell">
+          <h1 className="display max-w-3xl rise">Our work</h1>
+          <p className="lede rise rise-2 mt-6">
+            3D renders and finished rooms from the studio. Open any project for a closer look.
           </p>
-        </div>
-      </section>
-
-      {/* Filter Buttons */}
-      <section className="py-8 bg-muted/30">
-        <div className="container mx-auto">
-          <div className="flex flex-wrap justify-center gap-4">
-            {categories.map((category) => (
-              <Button
-                key={category}
-                variant={selectedCategory === category ? "default" : "outline"}
-                onClick={() => setSelectedCategory(category)}
-                className={selectedCategory === category 
-                  ? "bg-aarav-black hover:bg-aarav-gray-600 text-white" 
-                  : "border-aarav-black hover:bg-aarav-black hover:text-white"
-                }
+          <div role="group" aria-label="Filter projects" className="rise rise-3 mt-10 flex flex-wrap gap-2">
+            {FILTERS.map((f) => (
+              <button
+                key={f}
+                type="button"
+                className="chip"
+                aria-pressed={filter === f}
+                onClick={() => update({ show: f, project: null })}
               >
-                <Filter className="mr-2 h-4 w-4" />
-                {category}
-              </Button>
+                {f}
+                <span className="ml-2 tabular-nums opacity-60">
+                  {f === 'All' ? projects.length : projects.filter((p) => p.category === f).length}
+                </span>
+              </button>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Portfolio Grid */}
-      <section className="section-padding bg-background">
-        <div className="container mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProjects.map((project, index) => (
-              <div 
-                key={project.id}
-                className="group cursor-pointer image-grid-item animate-fade-up"
-                style={{ animationDelay: `${index * 100}ms` }}
-                onClick={() => setSelectedProject(project)}
+      <section aria-label="Projects" className="pb-20 md:pb-28">
+        <ul className="shell columns-1 gap-6 sm:columns-2 lg:columns-3">
+          {shown.map((p) => (
+            <li key={p.key} className="mb-10 break-inside-avoid">
+              <button
+                type="button"
+                onClick={() => update({ project: p.key })}
+                data-cursor="View"
+                className="group block w-full text-left"
+                aria-label={`Open ${p.title}`}
               >
-                <div className="relative overflow-hidden rounded-lg bg-card shadow-lg hover:shadow-xl transition-all duration-300">
-                  <img 
-                    src={project.image} 
-                    alt={project.title}
-                    className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105"
+                <div className="overflow-hidden rounded-xl">
+                  <img
+                    src={p.src}
+                    alt=""
+                    loading="lazy"
+                    style={{ aspectRatio: p.ratio }}
+                    className="photo transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                      <Badge className="mb-2 bg-aarav-gold text-black">{project.category}</Badge>
-                      <h3 className="text-xl font-serif mb-1">{project.title}</h3>
-                      <p className="text-sm opacity-90">{project.location} • {project.year}</p>
-                      <div className="mt-4 flex items-center text-sm">
-                        <Eye className="mr-2 h-4 w-4" />
-                        View Project Details
+                </div>
+                <span className="mt-3 block text-nav text-ink underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-150 group-hover:decoration-ink/40">
+                  {p.title}
+                </span>
+                <span className="block text-sm text-ink-3">{projectMeta(p)}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <CtaBand title="Like what you see?" />
+
+      <DialogPrimitive.Root open={!!current} onOpenChange={(o) => !o && update({ project: null })}>
+        <DialogPrimitive.Portal>
+          <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-night" />
+          <DialogPrimitive.Content
+            className="on-night fixed inset-0 z-50 flex flex-col text-night-ink outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0"
+            aria-describedby="lightbox-note"
+          >
+            {current && (
+              <>
+                <div className="flex items-center justify-between px-4 py-3 md:px-6">
+                  <p className="text-sm text-night-ink-2 tabular-nums">
+                    {index >= 0 ? `${index + 1} of ${shown.length}` : current.category}
+                  </p>
+                  <DialogPrimitive.Close className="flex h-11 w-11 items-center justify-center rounded-lg text-night-ink transition-colors duration-150 hover:bg-night-ink/10" aria-label="Close">
+                    <X className="h-6 w-6" strokeWidth={1.5} />
+                  </DialogPrimitive.Close>
+                </div>
+
+                <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 md:px-20">
+                  <img
+                    key={current.key}
+                    src={current.src}
+                    alt={current.title}
+                    className="max-h-full max-w-full rounded-lg object-contain animate-in fade-in-0 duration-300"
+                  />
+                  {index >= 0 && shown.length > 1 && (
+                    <>
+                      <button type="button" onClick={() => step(-1)} aria-label="Previous project" className="absolute left-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-lg bg-night/60 transition-colors duration-150 hover:bg-night md:flex">
+                        <ChevronLeft className="h-6 w-6" strokeWidth={1.5} />
+                      </button>
+                      <button type="button" onClick={() => step(1)} aria-label="Next project" className="absolute right-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-lg bg-night/60 transition-colors duration-150 hover:bg-night md:flex">
+                        <ChevronRight className="h-6 w-6" strokeWidth={1.5} />
+                      </button>
+                    </>
+                  )}
+                </div>
+
+                <div className="mx-auto grid w-full max-w-[1280px] gap-4 px-4 py-5 md:grid-cols-[1fr_auto] md:items-end md:px-6">
+                  <div>
+                    <DialogPrimitive.Title className="font-serif text-serif-md leading-tight">{current.title}</DialogPrimitive.Title>
+                    <p className="mt-1 text-sm text-night-ink-2">{projectMeta(current)}</p>
+                    <p id="lightbox-note" className="mt-2 max-w-2xl text-night-ink-2">{current.note}</p>
+                  </div>
+                  <div className="flex gap-3">
+                    {index >= 0 && shown.length > 1 && (
+                      <div className="flex gap-2 md:hidden">
+                        <button type="button" onClick={() => step(-1)} aria-label="Previous project" className="btn btn-night-secondary w-12 px-0"><ChevronLeft className="h-5 w-5" strokeWidth={1.5} /></button>
+                        <button type="button" onClick={() => step(1)} aria-label="Next project" className="btn btn-night-secondary w-12 px-0"><ChevronRight className="h-5 w-5" strokeWidth={1.5} /></button>
                       </div>
-                    </div>
+                    )}
+                    <Link
+                      to={`/contact?type=${{ Homes: 'residential', Workspaces: 'commercial', Hospitality: 'hospitality' }[current.category]}`}
+                      className="btn btn-night flex-1 md:flex-none"
+                    >
+                      Enquire about a space like this
+                    </Link>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="section-padding bg-aarav-black text-white">
-        <div className="container mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {[
-              { number: '150+', label: 'Projects Completed' },
-              { number: '98%', label: 'Client Satisfaction' },
-              { number: '12+', label: 'Years Experience' },
-              { number: '50+', label: 'Awards Won' }
-            ].map((stat, index) => (
-              <div key={index} className="animate-fade-up" style={{ animationDelay: `${index * 200}ms` }}>
-                <div className="text-3xl md:text-4xl font-bold text-aarav-gold mb-2">{stat.number}</div>
-                <div className="text-sm md:text-base opacity-90">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="section-padding bg-muted/30">
-        <div className="container mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-serif mb-6">Ready to Start Your Project?</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-            Let's create something extraordinary together. Contact us to discuss your vision and bring it to life.
-          </p>
-          <Button size="lg" className="bg-aarav-black hover:bg-aarav-gray-600 text-white">
-            Start Your Project
-          </Button>
-        </div>
-      </section>
-
-      {/* Project Detail Dialog */}
-      <Dialog open={!!selectedProject} onOpenChange={() => setSelectedProject(null)}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-          {selectedProject && (
-            <>
-              <DialogHeader>
-                <DialogTitle className="text-2xl font-serif">{selectedProject.title}</DialogTitle>
-                <DialogDescription className="text-lg">
-                  {selectedProject.location} • {selectedProject.year}
-                </DialogDescription>
-              </DialogHeader>
-              <div className="mt-4">
-                <img 
-                  src={selectedProject.image} 
-                  alt={selectedProject.title}
-                  className="w-full h-64 md:h-96 object-cover rounded-lg mb-6"
-                />
-                <Badge className="mb-4 bg-aarav-gold text-black">{selectedProject.category}</Badge>
-                <p className="text-muted-foreground mb-6 text-lg leading-relaxed">
-                  {selectedProject.description}
-                </p>
-                <div>
-                  <h4 className="font-semibold mb-3 text-lg">Key Features:</h4>
-                  <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                    {selectedProject.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-center">
-                        <div className="w-2 h-2 bg-aarav-gold rounded-full mr-3 flex-shrink-0"></div>
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
+              </>
+            )}
+          </DialogPrimitive.Content>
+        </DialogPrimitive.Portal>
+      </DialogPrimitive.Root>
     </Layout>
   );
 };

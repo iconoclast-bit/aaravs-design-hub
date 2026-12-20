@@ -1,70 +1,33 @@
-import { motion } from 'framer-motion';
-import { portfolio } from '@/assets/portfolio';
+import { Link } from 'react-router-dom';
+import { projectByKey } from '@/assets/portfolio';
+import SplitWords from '@/components/motion/SplitWords';
 
-const About = () => {
-  return (
-    <section id="about" className="section-padding bg-background text-foreground">
-      <div className="container mx-auto grid grid-cols-12 gap-8 md:gap-12">
-        <div className="col-span-12 md:col-span-5">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-            className="relative aspect-[4/5] overflow-hidden"
-          >
-            <img
-              src={portfolio.a5}
-              alt="Sculpted entryway detail — Design by Aarav"
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-charcoal/10" />
-          </motion.div>
-          <p className="mt-6 text-[10px] uppercase tracking-[0.4em] text-bronze">
-            (Ethos) — 02
-          </p>
-        </div>
-        <div className="col-span-12 md:col-span-7">
-          <motion.h2
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-            className="font-serif font-light leading-[1.1] tracking-tight text-balance"
-            style={{ fontSize: 'clamp(1.75rem, 4vw, 3.75rem)' }}
-          >
-            We treat every project as a portrait of the people who live within it —
-            <span className="italic text-bronze"> considered, tactile, quietly ambitious.</span>
-          </motion.h2>
+const photo = projectByKey('d6');
 
-          <div className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 max-w-3xl">
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              className="text-sm md:text-base font-light text-muted-foreground leading-relaxed"
-            >
-              Founded by Aarav, our studio serves clients across India — blending
-              architectural discipline with a collector's eye for materials: Italian
-              stone, hand-troweled plaster, solid brass, patinated timber.
-            </motion.p>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-sm md:text-base font-light text-muted-foreground leading-relaxed"
-            >
-              From concept sketch to the final door handle, we deliver complete
-              turnkey builds under one roof — the calm of a single point of authorship.
-            </motion.p>
-          </div>
+/** The studio in a few lines, for the home page. The About page has the longer version. */
+const About = () => (
+  <section aria-labelledby="about-title" className="band">
+    <div className="shell grid items-center gap-10 md:grid-cols-12 md:gap-12">
+      <figure className="md:col-span-5">
+        <div data-reveal="image" className="overflow-hidden rounded-t-full">
+          <img src={photo.src} alt={photo.title} loading="lazy" className="photo aspect-[4/5]" />
         </div>
+        <figcaption className="mt-3 text-sm text-ink-3">{photo.title}</figcaption>
+      </figure>
+      <div className="md:col-span-6 md:col-start-7">
+        <h2 id="about-title" data-reveal="words" className="title">
+          <SplitWords text="Every project is a portrait of the people who live in it" />
+        </h2>
+        <p data-reveal className="mt-6 text-lg text-ink-2">
+          Founded by Aarav, the studio blends architectural discipline with a collector’s eye for materials: Italian stone, hand-troweled plaster, solid brass, patinated timber.
+        </p>
+        <p className="mt-4 text-lg text-ink-2">
+          From the concept sketch to the final door handle, we deliver complete builds under one roof, so you have one point of contact and one person accountable.
+        </p>
+        <Link to="/about" className="btn btn-secondary mt-10">About the studio</Link>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default About;

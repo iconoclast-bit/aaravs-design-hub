@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+/* Hallmark · redesign · custom direction (unslop) · warm paper and stone, one bronze accent, Cormorant Garamond heads, Instrument Sans text · signature: the studio's own photographs, set large, captioned like a drawing sheet */
+/* critique: the old site hid the way to enquire behind decoration; now every page ends in WhatsApp, a call or the form, and the chrome stays quiet so the rooms carry the colour */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,130 +8,155 @@
 
 @layer base {
   :root {
-    --background: 40 25% 96%;
-    --foreground: 30 10% 8%;
+    /* Warm paper ramp */
+    --paper: 40 37% 95%;        /* page  #f7f4ee */
+    --paper-raised: 37 35% 90%; /* raised #efe9df */
+    --sheet: 40 60% 98%;        /* card  #fdfbf7 */
+    --ink: 33 17% 10%;          /* primary text #1f1b16 */
+    --ink-2: 33 12% 33%;        /* secondary text #5e554a */
+    --ink-3: 34 9% 42%;         /* muted text #776e62 */
 
-    --card: 40 25% 96%;
-    --card-foreground: 30 10% 8%;
+    /* Night ramp, for the few dark bands */
+    --night: 40 8% 8%;          /* #161513 */
+    --night-raised: 30 8% 11%;  /* #1f1d1a */
+    --night-ink: 39 37% 90%;    /* #efe9de */
+    --night-ink-2: 37 9% 66%;   /* #aea79c */
 
-    --popover: 40 25% 96%;
-    --popover-foreground: 30 10% 8%;
+    /* One accent: bronze from the brand */
+    --bronze: 33 34% 53%;       /* fills and large marks on dark #b08a5c */
+    --bronze-ink: 33 42% 36%;   /* bronze as text on paper #835f34 */
 
-    --primary: 30 10% 8%;
-    --primary-foreground: 40 25% 96%;
-
-    --secondary: 40 15% 90%;
-    --secondary-foreground: 30 10% 8%;
-
-    --muted: 40 15% 90%;
-    --muted-foreground: 30 5% 40%;
-
-    --accent: 30 30% 52%;
-    --accent-foreground: 40 25% 96%;
-
-    --destructive: 0 84.2% 60.2%;
+    /* shadcn roles mapped onto the ramp */
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --card: var(--sheet);
+    --card-foreground: var(--ink);
+    --popover: var(--sheet);
+    --popover-foreground: var(--ink);
+    --primary: var(--ink);
+    --primary-foreground: var(--paper);
+    --secondary: var(--paper-raised);
+    --secondary-foreground: var(--ink);
+    --muted: var(--paper-raised);
+    --muted-foreground: var(--ink-2);
+    --accent: var(--bronze);
+    --accent-foreground: var(--ink);
+    --destructive: 0 65% 45%;
     --destructive-foreground: 0 0% 98%;
+    --border: 33 17% 10% / 0.12;
+    --input: 33 17% 10% / 0.2;
+    --ring: var(--bronze-ink);
+    --radius: 0.5rem;
 
-    --border: 30 10% 85%;
-    --input: 30 10% 85%;
-    --ring: 30 30% 52%;
-
-    --radius: 0.25rem;
-
-    /* Brand */
-    --charcoal: 30 10% 6%;
-    --cream: 40 40% 95%;
-    --bronze: 30 35% 52%;
+    /* legacy names used by the games */
+    --charcoal: var(--night);
+    --cream: var(--night-ink);
     --champagne: 40 30% 75%;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+    --sidebar-background: var(--paper);
+    --sidebar-foreground: var(--ink);
+    --sidebar-primary: var(--ink);
+    --sidebar-primary-foreground: var(--paper);
+    --sidebar-accent: var(--paper-raised);
+    --sidebar-accent-foreground: var(--ink);
+    --sidebar-border: 33 17% 10% / 0.12;
+    --sidebar-ring: var(--bronze-ink);
 
-  .dark {
-    --background: 30 10% 6%;
-    --foreground: 40 25% 96%;
-    --card: 30 10% 8%;
-    --card-foreground: 40 25% 96%;
-    --popover: 30 10% 6%;
-    --popover-foreground: 40 25% 96%;
-    --primary: 40 25% 96%;
-    --primary-foreground: 30 10% 6%;
-    --secondary: 30 10% 12%;
-    --secondary-foreground: 40 25% 96%;
-    --muted: 30 10% 12%;
-    --muted-foreground: 40 10% 65%;
-    --accent: 30 35% 52%;
-    --accent-foreground: 40 25% 96%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 30 10% 15%;
-    --input: 30 10% 15%;
-    --ring: 30 35% 52%;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
 @layer base {
+  html, body { overflow-x: clip; }
   * { @apply border-border; }
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-feature-settings: "ss01", "cv11";
+    font-size: 16px;
+    line-height: 1.6;
   }
-  h1, h2, h3, h4, h5, h6 { @apply font-serif font-light; letter-spacing: -0.01em; }
-  ::selection { background: hsl(var(--bronze) / 0.3); color: hsl(var(--foreground)); }
+  h1, h2, h3 {
+    @apply font-serif font-normal;
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+  ::selection { background: hsl(var(--bronze) / 0.3); color: hsl(var(--ink)); }
+  :focus-visible {
+    outline: 2px solid hsl(var(--bronze-ink));
+    outline-offset: 3px;
+    transition: none;
+  }
+  .on-night :focus-visible { outline-color: hsl(var(--bronze)); }
+  img { max-width: 100%; }
 }
 
 @layer components {
-  .section-padding { @apply py-24 md:py-36 px-6 md:px-12 lg:px-20; }
-  .text-balance { text-wrap: balance; }
+  .shell { @apply mx-auto w-full max-w-[1280px] px-6 md:px-10; }
+  .band { @apply py-20 md:py-28; }
+  .display {
+    font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+  .title {
+    font-size: clamp(2rem, 3.6vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+  .lede { @apply text-lg text-ink-2; line-height: 1.6; max-width: 36rem; }
 
-  .nav-link {
-    @apply relative inline-block text-xs uppercase tracking-[0.2em] transition-colors duration-300;
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-lg px-5 text-nav font-medium;
+    transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease), transform 120ms var(--ease);
   }
-  .nav-link::after {
-    content: '';
-    @apply absolute -bottom-1 left-0 h-px w-0 bg-current transition-all duration-500 ease-out;
-  }
-  .nav-link:hover::after,
-  .nav-link.active::after { @apply w-full; }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { @apply bg-ink text-paper hover:bg-ink/85; }
+  .btn-secondary { @apply border border-ink/20 bg-transparent text-ink hover:border-ink/45 hover:bg-ink/5; }
+  .btn-night { @apply bg-night-ink text-night hover:bg-night-ink/85; }
+  .btn-night-secondary { @apply border border-night-ink/25 text-night-ink hover:border-night-ink/50 hover:bg-night-ink/5; }
+  .btn-sm { @apply h-10 px-4 text-sm; }
 
-  /* Magnetic glowing CTA */
-  .btn-magnetic {
-    @apply relative inline-flex items-center gap-3 px-8 py-4 text-xs uppercase tracking-[0.25em] font-medium overflow-hidden transition-all duration-500;
-  }
-  .btn-glow {
-    box-shadow: 0 0 0 1px hsl(var(--cream) / 0.4), 0 0 40px -10px hsl(var(--bronze) / 0.6);
-  }
-  .btn-glow:hover {
-    box-shadow: 0 0 0 1px hsl(var(--bronze)), 0 0 60px -5px hsl(var(--bronze) / 0.9);
+  .link {
+    @apply text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink;
+    transition: text-decoration-color 160ms var(--ease);
   }
 
-  /* Minimal underline input */
-  .input-line {
-    @apply w-full bg-transparent border-0 border-b rounded-none px-0 py-4 text-base font-light tracking-wide focus:outline-none transition-colors;
-    border-bottom-color: hsl(var(--foreground) / 0.2);
-    color: hsl(var(--foreground));
+  .field-label { @apply mb-2 block text-sm font-medium text-ink; }
+  .field {
+    @apply block h-12 w-full rounded-lg border border-ink/20 bg-sheet px-4 text-base text-ink placeholder:text-ink-3;
+    transition: border-color 160ms var(--ease);
   }
-  .input-line:focus { border-bottom-color: hsl(var(--bronze)); }
-  .input-line::placeholder { color: hsl(var(--foreground) / 0.35); }
+  .field:hover { @apply border-ink/35; }
+  .field:focus-visible { outline-offset: 0; @apply border-ink/50; }
+  textarea.field { @apply h-auto py-3; }
 
-  .marquee {
-    animation: marquee 40s linear infinite;
+  .chip {
+    @apply inline-flex h-10 items-center rounded-lg border border-ink/20 bg-sheet px-4 text-sm text-ink;
+    transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
   }
+  .chip:hover { @apply border-ink/45; }
+  .chip[aria-pressed='true'], .chip[aria-checked='true'] { @apply border-ink bg-ink text-paper; }
+
+  .photo { @apply block w-full bg-paper-raised object-cover; }
 }
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 480ms var(--ease) both; }
+.rise-2 { animation-delay: 60ms; }
+.rise-3 { animation-delay: 120ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-html { scroll-behavior: smooth; }
-
-/* Custom cursor for portfolio */
-.cursor-view-hidden * { cursor: none; }
+/* legacy helpers still used by the games */
+.marquee { animation: marquee 40s linear infinite; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.btn-magnetic { @apply relative inline-flex items-center gap-3 rounded-lg px-6 py-3 text-sm font-medium; }
+.input-line {
+  @apply w-full bg-transparent border-0 border-b rounded-none px-0 py-3 text-base focus:outline-none;
+  border-bottom-color: hsl(var(--foreground) / 0.2);
+}

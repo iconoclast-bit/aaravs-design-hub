@@ -1,117 +1,194 @@
-import { motion } from 'framer-motion';
-import { ArrowDown } from 'lucide-react';
-import { portfolio } from '@/assets/portfolio';
+import { useLayoutEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { projectByKey } from '@/assets/portfolio';
+import { gsap, ScrollTrigger } from '@/lib/motion/gsap';
+import { MOTION } from '@/lib/motion/config';
+import { isIntroActive } from '@/components/motion/Intro';
+import SplitWords from '@/components/motion/SplitWords';
+import HeroBackdrop from './HeroBackdrop';
+
+const hero = projectByKey('living-arch');
+const HEADLINE = 'Interiors designed and built, shell to keys';
+
+/** Bronze seal that turns as the page scrolls. */
+const Seal = () => (
+  <div data-seal className="absolute -left-4 bottom-16 h-28 w-28 md:-left-14 md:h-36 md:w-36" aria-hidden="true">
+    <svg data-seal-ring viewBox="0 0 200 200" className="h-full w-full">
+      <defs>
+        <path id="seal-path" d="M100 100 m-76 0 a76 76 0 1 1 152 0 a76 76 0 1 1 -152 0" />
+      </defs>
+      <circle cx="100" cy="100" r="99" className="fill-paper" />
+      <circle cx="100" cy="100" r="98.5" fill="none" className="stroke-ink/15" />
+      <text className="fill-bronze-ink font-sans" style={{ fontSize: 14.5, letterSpacing: '0.3em' }}>
+        <textPath href="#seal-path">DESIGN BY AARAV · INTERIORS SINCE 2014 ·</textPath>
+      </text>
+    </svg>
+    <img src="/images/monogram.png" alt="" className="absolute left-1/2 top-1/2 h-10 w-auto -translate-x-1/2 -translate-y-1/2 md:h-12" />
+  </div>
+);
 
 const Hero = () => {
-  const stagger = {
-    hidden: {},
-    show: { transition: { staggerChildren: 0.15, delayChildren: 0.3 } },
-  };
-  const line = {
-    hidden: { y: 60, opacity: 0 },
-    show: { y: 0, opacity: 1, transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } },
-  };
+  const root = useRef<HTMLElement>(null);
 
-  const scrollToInquire = () => {
-    document.getElementById('inquire')?.scrollIntoView({ behavior: 'smooth' });
-  };
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!el || window.matchMedia(MOTION.media.reduce).matches) return;
+
+    let removePointer = () => {};
+    let removeStart = () => {};
+    const ctx = gsap.context(() => {
+      const draws = gsap.utils.toArray<SVGGeometryElement>('[data-draw]', el);
+      draws.forEach((p) => {
+        const len = Math.ceil(p.getTotalLength());
+        gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+      });
+      gsap.set('[data-word]', { yPercent: 115 });
+      gsap.set('[data-fadeup]', { opacity: 0, y: 18 });
+      gsap.set('[data-arch]', { clipPath: 'inset(100% 0% 0% 0% round 999px 999px 0px 0px)' });
+      gsap.set('[data-arch] img', { scale: 1.22 });
+      gsap.set('[data-outline]', { opacity: 0 });
+      gsap.set('[data-giant]', { opacity: 0, scale: 0.92 });
+      gsap.set('[data-seal]', { opacity: 0, scale: 0.8, rotate: -40 });
+      gsap.set('[data-fade], [data-door], [data-depth-label]', { opacity: 0 });
+
+      const enter = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+      enter
+        .to('[data-arch]', { clipPath: 'inset(0% 0% 0% 0% round 999px 999px 0px 0px)', duration: 1.4, ease: 'power3.inOut' }, 0)
+        .to('[data-arch] img', { scale: 1, duration: 1.8, ease: 'power2.out' }, 0)
+        .to('[data-word]', { yPercent: 0, duration: 1.05, stagger: 0.06 }, 0.15)
+        .to('[data-fadeup]', { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 }, 0.55)
+        .fromTo('[data-outline]', { x: 0, y: 0 }, { opacity: 1, x: 14, y: -14, duration: 1.1 }, 0.9)
+        .to('[data-seal]', { opacity: 1, scale: 1, rotate: 0, duration: 1.2 }, 1.0)
+        .to('[data-giant]', { opacity: 1, scale: 1, duration: 1.6, ease: 'power2.out' }, 0.2)
+        .to(draws, { strokeDashoffset: 0, duration: 1.6, stagger: 0.05, ease: 'power2.inOut' }, 0.3)
+        .to('[data-fade], [data-door], [data-depth-label]', { opacity: 1, duration: 0.8 }, 1.4)
+        .fromTo(
+          '[data-count]',
+          { textContent: 0 },
+          { textContent: 150, duration: 1.6, ease: 'power2.out', snap: { textContent: 1 } },
+          0.8,
+        );
+
+      // Slow, quiet life in the drawing: pendants sway, the door opens and closes.
+      const loops = [
+        gsap.fromTo('[data-sway]:not([data-sway-alt])', { rotation: -2.2, svgOrigin: '676 0' }, { rotation: 2.2, svgOrigin: '676 0', duration: 4.8, ease: 'sine.inOut', yoyo: true, repeat: -1 }),
+        gsap.fromTo('[data-sway-alt]', { rotation: 2.6, svgOrigin: '736 0' }, { rotation: -2.6, svgOrigin: '736 0', duration: 6.2, ease: 'sine.inOut', yoyo: true, repeat: -1 }),
+        gsap.to('[data-door]', { rotation: -90, svgOrigin: '1260 150', duration: 3.6, ease: 'sine.inOut', yoyo: true, repeat: -1, repeatDelay: 2.4, delay: 2 }),
+      ];
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top bottom',
+        end: 'bottom top',
+        onToggle: (self) => loops.forEach((t) => (self.isActive ? t.resume() : t.pause())),
+      });
+
+      // Scroll: the room drifts inside its arch, the seal turns, the drawing sinks back.
+      gsap
+        .timeline({ scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: 0.6 } })
+        .to('[data-arch] img', { yPercent: 9, ease: 'none' }, 0)
+        .to('[data-seal-ring]', { rotate: 160, svgOrigin: '100 100', ease: 'none' }, 0)
+        .to('[data-backdrop]', { y: 90, ease: 'none' }, 0)
+        .to('[data-copy]', { y: -40, ease: 'none' }, 0)
+        .to('[data-giant]', { xPercent: -30, ease: 'none' }, 0);
+
+      // The drawing follows the pointer, each layer at its own depth.
+      if (window.matchMedia('(pointer: fine)').matches) {
+        const layers = gsap.utils.toArray<SVGGElement>('[data-depth]', el).map((g) => ({
+          d: parseFloat(g.dataset.depth || '0.5'),
+          x: gsap.quickTo(g, 'x', { duration: 1.2, ease: 'power3.out' }),
+          y: gsap.quickTo(g, 'y', { duration: 1.2, ease: 'power3.out' }),
+        }));
+        const onMove = (e: PointerEvent) => {
+          const nx = e.clientX / window.innerWidth - 0.5;
+          const ny = e.clientY / window.innerHeight - 0.5;
+          layers.forEach((l) => {
+            l.x(-nx * 40 * l.d);
+            l.y(-ny * 26 * l.d);
+          });
+        };
+        window.addEventListener('pointermove', onMove, { passive: true });
+        removePointer = () => window.removeEventListener('pointermove', onMove);
+      }
+
+      const start = () => enter.play();
+      if (isIntroActive()) {
+        window.addEventListener('dba:intro-done', start, { once: true });
+        removeStart = () => window.removeEventListener('dba:intro-done', start);
+      }
+      else gsap.delayedCall(0.1, start);
+    }, el);
+
+    return () => {
+      removePointer();
+      removeStart();
+      ctx.revert();
+    };
+  }, []);
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-charcoal text-cream">
-      {/* Abstract textured background — no fake living-room stock */}
-      <motion.div
-        initial={{ scale: 1.1, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-0"
-        aria-hidden="true"
-      >
-        <div className="absolute inset-0 bg-charcoal" />
-        <img
-          src={portfolio.livingArch}
-          alt="Signature Design by Aarav interior"
-          className="absolute inset-0 h-full w-full object-cover opacity-55"
-        />
-        <div
-          className="absolute inset-0 opacity-40 mix-blend-soft-light"
-          style={{
-            backgroundImage:
-              'radial-gradient(1200px 600px at 20% 30%, hsl(var(--bronze) / 0.35), transparent 60%), radial-gradient(900px 500px at 80% 70%, hsl(var(--champagne) / 0.18), transparent 65%)',
-          }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/60 via-charcoal/40 to-charcoal" />
-      </motion.div>
-
-      {/* Top eyebrow */}
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.6, duration: 1 }}
-        className="absolute top-28 md:top-32 left-0 right-0 z-10 flex justify-center px-6"
-      >
-        <span className="text-[10px] md:text-xs uppercase tracking-[0.4em] text-cream/60 text-center">
-          Serving clients across India — Est. 2014
-        </span>
-      </motion.div>
-
-      {/* Content */}
-      <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 pt-40 pb-32 text-center">
-        <motion.h1
-          variants={stagger}
-          initial="hidden"
-          animate="show"
-          className="font-serif font-light leading-[1.2] tracking-tight text-cream text-5xl md:text-6xl lg:text-7xl"
-        >
-          <span className="block overflow-hidden pb-2">
-            <motion.span variants={line} className="block italic">Elevating</motion.span>
-          </span>
-          <span className="block overflow-hidden pb-2">
-            <motion.span variants={line} className="block">Spaces.</motion.span>
-          </span>
-          <span className="block overflow-hidden pb-2">
-            <motion.span variants={line} className="block italic text-bronze">Refining</motion.span>
-          </span>
-          <span className="block overflow-hidden pb-2">
-            <motion.span variants={line} className="block">Lifestyles.</motion.span>
-          </span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.4, duration: 1 }}
-          className="mt-10 md:mt-14 max-w-md text-sm md:text-base font-light text-cream/70 text-balance leading-relaxed"
-        >
-          A boutique studio crafting bespoke interiors and complete turnkey builds
-          for residential, commercial and hospitality clients nationwide.
-        </motion.p>
-
-        <motion.button
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.7, duration: 1 }}
-          whileHover={{ scale: 1.04 }}
-          whileTap={{ scale: 0.98 }}
-          onClick={scrollToInquire}
-          className="btn-magnetic btn-glow mt-10 md:mt-12 bg-transparent text-cream border border-cream/30 hover:border-bronze hover:text-bronze"
-        >
-          Start Your Project
-          <span className="inline-block h-px w-8 bg-current transition-all duration-500 group-hover:w-14" />
-        </motion.button>
+    <section
+      ref={root}
+      aria-labelledby="hero-title"
+      className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden pb-16 pt-8 md:min-h-[calc(100svh-5rem)] md:pb-20"
+    >
+      <div data-backdrop className="absolute inset-0">
+        <HeroBackdrop />
       </div>
 
-      {/* Bottom row */}
-      <div className="absolute bottom-6 left-0 right-0 z-10 flex items-center justify-between px-6 md:px-12 text-[10px] md:text-xs uppercase tracking-[0.3em] text-cream/50">
-        <span className="hidden md:block">(01) — Architecture of Living</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-          className="flex items-center gap-2 mx-auto md:mx-0"
-        >
-          <span>Scroll</span>
-          <ArrowDown className="h-3 w-3" />
-        </motion.div>
-        <span className="hidden md:block">150+ Projects Delivered Nationwide</span>
+      <p
+        data-giant
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 select-none whitespace-nowrap pl-[3vw] font-serif text-[21vw] leading-[0.74] text-ink/[0.05]"
+      >
+        Design by Aarav
+      </p>
+
+      <div className="shell relative grid items-center gap-12 lg:grid-cols-12">
+        <div data-copy className="lg:col-span-6">
+          <h1 id="hero-title" className="display max-w-[13ch]">
+            <SplitWords text={HEADLINE} />
+          </h1>
+          <p data-fadeup className="lede mt-6">
+            A Noida studio for homes, workplaces and hospitality across Delhi NCR.
+          </p>
+          <div data-fadeup className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Link to="/contact" className="btn btn-primary">Book a free consultation</Link>
+            <Link to="/gallery" className="btn btn-secondary">See our work</Link>
+          </div>
+          <dl data-fadeup className="mt-12 grid max-w-sm grid-cols-2 gap-6 border-t border-ink/10 pt-6">
+            <div>
+              <dt className="text-sm text-ink-3">Practising since</dt>
+              <dd className="mt-1 font-serif text-serif-md leading-none lining-nums tabular-nums">2014</dd>
+            </div>
+            <div>
+              <dt className="text-sm text-ink-3">Projects delivered</dt>
+              <dd className="mt-1 font-serif text-serif-md leading-none lining-nums tabular-nums">
+                <span data-count>150</span>+
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure className="relative lg:col-span-6">
+          <div className="relative mx-auto lg:mr-0" style={{ width: 'min(100%, calc((100svh - 11rem) * 0.8))' }}>
+            <div data-outline className="absolute inset-0 rounded-t-full border border-ink/20" aria-hidden="true" />
+            <div data-arch className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-paper-raised">
+              <img
+                src={hero.src}
+                alt={hero.title}
+                width={1600}
+                height={982}
+                loading="eager"
+                className="absolute inset-x-0 -top-[6%] h-[112%] w-full object-cover"
+              />
+            </div>
+            <Seal />
+            <figcaption data-fadeup className="mt-4 flex justify-between gap-4 text-sm text-ink-3">
+              <span>{hero.title}</span>
+              <Link to="/gallery" className="text-ink-2 transition-colors duration-150 hover:text-ink">All projects</Link>
+            </figcaption>
+          </div>
+        </figure>
       </div>
     </section>
   );

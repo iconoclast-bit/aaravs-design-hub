@@ -111,7 +111,7 @@ const InvestmentQuest = ({ onClose }: Props) => {
       <div className="p-6 md:p-10">
         <div className="flex items-center gap-2 text-bronze">
           <Sparkles className="h-3.5 w-3.5" />
-          <span className="text-[10px] uppercase tracking-[0.4em]">Investment Quest</span>
+          <span className="text-[10px]">Investment Quest</span>
         </div>
 
         {!done && (
@@ -119,7 +119,7 @@ const InvestmentQuest = ({ onClose }: Props) => {
             {stepTitles.map((t, i) => (
               <div key={t} className="flex items-center gap-3 flex-1">
                 <span
-                  className={`text-[10px] uppercase tracking-[0.3em] tabular-nums ${
+                  className={`text-[10px] lining-nums tabular-nums ${
                     i === step ? 'text-bronze' : i < step ? 'text-charcoal/70' : 'text-charcoal/30'
                   }`}
                 >
@@ -158,7 +158,7 @@ const InvestmentQuest = ({ onClose }: Props) => {
                     <button
                       key={o.id}
                       onClick={() => setState((s) => ({ ...s, space: o.id }))}
-                      className={`text-left p-4 border transition-all ${
+                      className={`text-left p-4 border transition-colors ${
                         state.space === o.id
                           ? 'border-bronze bg-bronze/5'
                           : 'border-charcoal/15 hover:border-charcoal/40'
@@ -190,11 +190,11 @@ const InvestmentQuest = ({ onClose }: Props) => {
                       initial={{ opacity: 0.4, y: 4 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="font-serif text-5xl text-bronze tabular-nums"
+                      className="font-serif text-5xl text-bronze lining-nums tabular-nums"
                     >
                       {state.sizeSqft.toLocaleString('en-IN')}
                     </motion.span>
-                    <span className="text-[11px] uppercase tracking-[0.3em] text-charcoal/60">
+                    <span className="text-[11px] text-charcoal/60">
                       sqft
                     </span>
                   </div>
@@ -209,7 +209,7 @@ const InvestmentQuest = ({ onClose }: Props) => {
                     }
                     className="mt-6 w-full accent-bronze"
                   />
-                  <div className="mt-1 flex justify-between text-[10px] uppercase tracking-[0.3em] text-charcoal/45">
+                  <div className="mt-1 flex justify-between text-[10px] text-charcoal/45">
                     <span>400</span>
                     <span>8,000</span>
                   </div>
@@ -233,7 +233,7 @@ const InvestmentQuest = ({ onClose }: Props) => {
                     <button
                       key={o.id}
                       onClick={() => setState((s) => ({ ...s, tier: o.id }))}
-                      className={`w-full text-left p-4 border transition-all flex items-baseline justify-between gap-4 ${
+                      className={`w-full text-left p-4 border transition-colors flex items-baseline justify-between gap-4 ${
                         state.tier === o.id
                           ? 'border-bronze bg-bronze/5'
                           : 'border-charcoal/15 hover:border-charcoal/40'
@@ -243,7 +243,7 @@ const InvestmentQuest = ({ onClose }: Props) => {
                         <p className="font-serif text-lg">{o.label}</p>
                         <p className="text-xs text-charcoal/55 mt-0.5">{o.blurb}</p>
                       </div>
-                      <span className="text-[10px] uppercase tracking-[0.3em] text-bronze tabular-nums">
+                      <span className="text-[10px] text-bronze lining-nums tabular-nums">
                         ×{o.multiplier.toFixed(1)}
                       </span>
                     </button>
@@ -268,14 +268,14 @@ const InvestmentQuest = ({ onClose }: Props) => {
                     <button
                       key={o.id}
                       onClick={() => setState((s) => ({ ...s, urgency: o.id }))}
-                      className={`w-full text-left p-4 border transition-all flex items-baseline justify-between gap-4 ${
+                      className={`w-full text-left p-4 border transition-colors flex items-baseline justify-between gap-4 ${
                         state.urgency === o.id
                           ? 'border-bronze bg-bronze/5'
                           : 'border-charcoal/15 hover:border-charcoal/40'
                       }`}
                     >
                       <p className="font-serif text-lg">{o.label}</p>
-                      <span className="text-[10px] uppercase tracking-[0.3em] text-charcoal/50">
+                      <span className="text-[10px] text-charcoal/50">
                         {o.weeks}
                       </span>
                     </button>
@@ -292,7 +292,7 @@ const InvestmentQuest = ({ onClose }: Props) => {
                 transition={{ duration: 0.7 }}
                 className="text-center"
               >
-                <span className="text-[10px] uppercase tracking-[0.4em] text-bronze">
+                <span className="text-[10px] text-bronze">
                   Estimated investment
                 </span>
                 <motion.div
@@ -311,7 +311,7 @@ const InvestmentQuest = ({ onClose }: Props) => {
                   transition={{ delay: 0.6, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
                   className="mx-auto mt-4 h-px w-32 bg-bronze origin-left"
                 />
-                <p className="mt-4 text-[11px] uppercase tracking-[0.3em] text-charcoal/60">
+                <p className="mt-4 text-[11px] text-charcoal/60">
                   Build window · {range.weeks}
                 </p>
                 <p className="mt-4 max-w-md mx-auto text-xs text-charcoal/55 font-serif italic">
@@ -320,7 +320,7 @@ const InvestmentQuest = ({ onClose }: Props) => {
                 </p>
 
                 <div className="mt-6 border border-bronze/40 bg-charcoal text-cream p-4 text-left">
-                  <div className="flex items-center gap-2 text-bronze text-[10px] uppercase tracking-[0.3em]">
+                  <div className="flex items-center gap-2 text-bronze text-[10px]">
                     <Check className="h-3.5 w-3.5" /> Perk unlocked
                   </div>
                   <p className="mt-2 text-sm text-cream/85">
@@ -328,7 +328,7 @@ const InvestmentQuest = ({ onClose }: Props) => {
                   </p>
                   <button
                     onClick={openWhatsapp}
-                    className="mt-4 inline-flex items-center gap-2 bg-bronze text-charcoal px-5 py-3 text-[11px] uppercase tracking-[0.3em] hover:bg-cream transition-colors"
+                    className="mt-4 inline-flex items-center gap-2 bg-bronze text-charcoal px-5 py-3 text-[11px] hover:bg-cream transition-colors"
                   >
                     <MessageCircle className="h-4 w-4" />
                     Claim my consult
@@ -344,14 +344,14 @@ const InvestmentQuest = ({ onClose }: Props) => {
             <button
               onClick={() => setStep((s) => Math.max(0, s - 1))}
               disabled={step === 0}
-              className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.3em] text-charcoal/50 hover:text-charcoal disabled:opacity-30 transition-colors"
+              className="inline-flex items-center gap-2 text-[11px] text-charcoal/50 hover:text-charcoal disabled:opacity-30 transition-colors"
             >
               <ChevronLeft className="h-4 w-4" /> Back
             </button>
             <button
               onClick={() => setStep((s) => s + 1)}
               disabled={!canAdvance}
-              className="inline-flex items-center gap-2 bg-charcoal text-cream px-6 py-3 text-[11px] uppercase tracking-[0.3em] hover:bg-bronze hover:text-charcoal disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="inline-flex items-center gap-2 bg-charcoal text-cream px-6 py-3 text-[11px] hover:bg-bronze hover:text-charcoal disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               {step === 3 ? 'Reveal estimate' : 'Continue'}
             </button>

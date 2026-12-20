@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit-out</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #161513; overflow: hidden; }
+  #stage {
+    width: 100%; height: 100%; aspect-ratio: auto !important;
+    --hairline-plate: #161513; --hairline-hi: #c9a577; --hairline-edge: #8f887d; --hairline-mid: #4d4943; --hairline-lo: #2e2b27;
+    --hairline-stroke: 1;
+  }
+  #read {
+    position: absolute; left: 16px; bottom: 12px; margin: 0; pointer-events: none;
+    font: 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #aea79c; letter-spacing: 0.02em;
+  }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<p id="read" aria-hidden="true">rest</p>
+<script id="hl-kernel">/*KERNEL*/</script>
+<script>
+  // Host for one figure on the website: no controls, the studio's palette, and a
+  // tour that walks the figure until a real pointer arrives.
+  window.hairline = (figure) => {
+    const stage = document.getElementById("stage"), out = document.getElementById("read");
+    HL.inject(document);
+    stage.setAttribute("data-hairline", figure.name);
+    stage.setAttribute("data-hairline-theme", "dark");
+    stage.setAttribute("role", "img");
+    stage.setAttribute("aria-label", figure.means);
+    const svg = HL.mk("svg", { viewBox: "0 0 400 320", "aria-hidden": "true", preserveAspectRatio: "xMidYMid meet" }, stage);
+    const read = { set textContent(v) { out.textContent = v; }, get textContent() { return out.textContent; } };
+    figure.mount({ stage, svg, read }, figure.range[1]);
+    HL.tour(stage, figure.tour || HL.LAP);
+  };
+</script>
+<script type="module">/*FIGURE*/</script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 import Layout from '@/components/Layout';
 import Contact from '@/components/home/Contact';
+import Faq from '@/components/Faq';
 import { usePageMeta } from '@/hooks/use-page-meta';
 
 const ContactPage = () => {
@@ -10,9 +11,8 @@ const ContactPage = () => {
   );
   return (
     <Layout>
-      <div className="pt-20">
-        <Contact />
-      </div>
+      <Contact headingLevel="h1" />
+      <Faq />
     </Layout>
   );
 };
