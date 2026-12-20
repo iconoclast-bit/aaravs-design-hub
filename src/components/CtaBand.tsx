@@ -7,7 +7,7 @@ const CtaBand = ({ title = 'Have a space in mind?', text = 'The first consultati
   <section className="on-night bg-night text-night-ink">
     <div className="shell flex flex-col gap-8 py-16 md:flex-row md:items-end md:justify-between md:py-20">
       <div>
-        <h2 className="title">{title}</h2>
+        <h2 data-reveal className="title">{title}</h2>
         <p className="mt-4 max-w-xl text-lg text-night-ink-2">{text}</p>
       </div>
       <div className="flex shrink-0 flex-col gap-3 sm:flex-row">

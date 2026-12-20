@@ -66,7 +66,7 @@ const GameLauncher = () => {
     if (typeof window === 'undefined') return;
     const seen = window.localStorage.getItem(HINT_STORAGE);
     if (seen || hasPlayed) return;
-    const showTimer = setTimeout(() => setShowHint(true), 4000);
+    const showTimer = setTimeout(() => setShowHint(true), 9000);
     const hideTimer = setTimeout(() => {
       setShowHint(false);
       window.localStorage.setItem(HINT_STORAGE, '1');

@@ -88,6 +88,7 @@ const Gallery = () => {
               <button
                 type="button"
                 onClick={() => update({ project: p.key })}
+                data-cursor="View"
                 className="group block w-full text-left"
                 aria-label={`Open ${p.title}`}
               >
@@ -97,7 +98,7 @@ const Gallery = () => {
                     alt=""
                     loading="lazy"
                     style={{ aspectRatio: p.ratio }}
-                    className="photo transition-opacity duration-200 group-hover:opacity-90"
+                    className="photo transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                   />
                 </div>
                 <span className="mt-3 block text-nav text-ink underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-150 group-hover:decoration-ink/40">

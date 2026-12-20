@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { projectByKey } from '@/assets/portfolio';
+import SplitWords from '@/components/motion/SplitWords';
 
 const photo = projectByKey('a5');
 
@@ -8,16 +9,16 @@ const About = () => (
   <section aria-labelledby="about-title" className="band">
     <div className="shell grid items-center gap-10 md:grid-cols-12 md:gap-12">
       <figure className="md:col-span-5">
-        <div className="overflow-hidden rounded-2xl">
+        <div data-reveal="image" className="overflow-hidden rounded-t-full">
           <img src={photo.src} alt={photo.title} loading="lazy" className="photo aspect-[4/5]" />
         </div>
         <figcaption className="mt-3 text-sm text-ink-3">{photo.title}</figcaption>
       </figure>
       <div className="md:col-span-6 md:col-start-7">
-        <h2 id="about-title" className="title">
-          Every project is a portrait of the people who live in it
+        <h2 id="about-title" data-reveal="words" className="title">
+          <SplitWords text="Every project is a portrait of the people who live in it" />
         </h2>
-        <p className="mt-6 text-lg text-ink-2">
+        <p data-reveal className="mt-6 text-lg text-ink-2">
           Founded by Aarav, the studio blends architectural discipline with a collector’s eye for materials: Italian stone, hand-troweled plaster, solid brass, patinated timber.
         </p>
         <p className="mt-4 text-lg text-ink-2">

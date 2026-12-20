@@ -24,7 +24,7 @@ const Contact = ({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h2' }) => {
             Every enquiry reaches Aarav directly. The first consultation is free, and we reply within one working day.
           </p>
 
-          <ul className="mt-10 divide-y divide-ink/10 border-y border-ink/10">
+          <ul data-reveal="stagger" className="mt-10 divide-y divide-ink/10 border-y border-ink/10">
             {channels.map((c) => (
               <li key={c.label}>
                 <a

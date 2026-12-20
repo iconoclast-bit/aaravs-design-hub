@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { steps } from '@/lib/services';
+import SplitWords from '@/components/motion/SplitWords';
 
 /**
  * How a project runs: four steps, set on the one dark band of the page, beside
@@ -11,7 +12,7 @@ const Process = ({ showLink = true }: { showLink?: boolean }) => (
     <div className="shell">
       <div className="grid items-center gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <h2 id="process-title" className="title">How a project runs</h2>
+          <h2 id="process-title" data-reveal="words" className="title"><SplitWords text="How a project runs" /></h2>
           <p className="mt-6 text-lg text-night-ink-2">
             One team from the first conversation to the day we hand you the keys, so nothing is lost between designer and site. Every piece is planned to the spot it will stand on before anything is made.
           </p>
@@ -33,7 +34,7 @@ const Process = ({ showLink = true }: { showLink?: boolean }) => (
         </figure>
       </div>
 
-      <ol className="mt-16 grid gap-10 border-t border-night-ink/15 pt-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      <ol data-reveal="stagger" className="mt-16 grid gap-10 border-t border-night-ink/15 pt-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         {steps.map((s, i) => (
           <li key={s.title}>
             <span className="font-serif text-[40px] leading-none text-bronze lining-nums tabular-nums">{i + 1}</span>

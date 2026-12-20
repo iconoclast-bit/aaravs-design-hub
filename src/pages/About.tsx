@@ -41,7 +41,7 @@ const AboutPage = () => {
 
       <section aria-labelledby="story-title" className="band border-t border-ink/10">
         <div className="shell grid gap-10 md:grid-cols-12">
-          <h2 id="story-title" className="title md:col-span-5">Founded by Aarav</h2>
+          <h2 id="story-title" data-reveal className="title md:col-span-5">Founded by Aarav</h2>
           <div className="space-y-4 text-lg text-ink-2 md:col-span-6 md:col-start-7">
             <p>
               Aarav started the studio to bring architectural discipline and a collector’s eye for materials to the homes and workplaces of the region. Every project is treated as a portrait of the people who live or work within it: considered, tactile and quietly ambitious.
@@ -56,13 +56,13 @@ const AboutPage = () => {
       <section aria-labelledby="beliefs-title" className="band border-t border-ink/10">
         <div className="shell grid items-center gap-10 md:grid-cols-12 md:gap-12">
           <figure className="md:col-span-5">
-            <div className="overflow-hidden rounded-2xl">
+            <div data-reveal="image" className="overflow-hidden rounded-t-full">
               <img src={detail.src} alt={detail.title} loading="lazy" className="photo aspect-[4/5]" />
             </div>
             <figcaption className="mt-3 text-sm text-ink-3">{detail.title}</figcaption>
           </figure>
           <div className="md:col-span-6 md:col-start-7">
-            <h2 id="beliefs-title" className="title">What we hold to</h2>
+            <h2 id="beliefs-title" data-reveal className="title">What we hold to</h2>
             <ul className="mt-10 grid gap-8">
               {beliefs.map((b) => (
                 <li key={b.title} className="border-t border-ink/15 pt-6">

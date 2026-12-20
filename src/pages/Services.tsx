@@ -33,12 +33,12 @@ const Services = () => {
         <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="scroll-mt-24 border-t border-ink/10 py-16 md:py-24">
           <div className="shell grid items-center gap-10 md:grid-cols-12 md:gap-12">
             <div className={`md:col-span-6 ${i % 2 ? 'md:order-2 md:col-start-7' : ''}`}>
-              <div className="overflow-hidden rounded-2xl">
+              <div data-reveal="image" className="overflow-hidden rounded-2xl">
                 <img src={s.image} alt={s.imageAlt} loading="lazy" className="photo aspect-[4/3]" />
               </div>
             </div>
             <div className={`md:col-span-5 ${i % 2 ? 'md:order-1' : 'md:col-start-8'}`}>
-              <h2 id={`${s.id}-title`} className="title">{s.title}</h2>
+              <h2 id={`${s.id}-title`} data-reveal className="title">{s.title}</h2>
               <p className="mt-4 text-lg text-ink-2">{s.long}</p>
               <h3 className="mt-8 font-sans text-sm font-medium text-ink">What is included</h3>
               <ul className="mt-3 grid gap-2">

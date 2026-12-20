@@ -1,3 +1,5 @@
+import SplitWords from '@/components/motion/SplitWords';
+
 /** Client words, confirmed as real by the studio (December 2026). Quotes are kept word for word. */
 export const SHOW_TESTIMONIALS = true;
 
@@ -31,10 +33,10 @@ const testimonials = [
 const Testimonials = () => (
   <section aria-labelledby="words-title" className="band border-t border-ink/10">
     <div className="shell">
-      <h2 id="words-title" className="title">In our clients’ words</h2>
+      <h2 id="words-title" data-reveal="words" className="title"><SplitWords text="In our clients’ words" /></h2>
       <ul className="mt-12 grid gap-x-12 gap-y-14 md:grid-cols-2">
         {testimonials.map((t) => (
-          <li key={t.author}>
+          <li key={t.author} data-reveal>
             <figure>
               <blockquote className="font-serif text-serif-md leading-snug text-ink">“{t.quote}”</blockquote>
               <figcaption className="mt-6 border-t border-ink/15 pt-4">

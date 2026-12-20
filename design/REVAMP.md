@@ -36,3 +36,12 @@ Palette: warm paper ramp (`--paper`, `--ink`, `--ink-2`, `--ink-3`), a night ram
 4. The email is `info@designbyaarav.in` (also in the page schema).
 5. The logo typo is fixed in `public/images/brand/logo-full.png` (the original upload is untouched). The site header still uses the A/G monogram with the name set in type.
 6. Instagram and Facebook links are in the footer and the page schema.
+
+## Motion pass (December 2026)
+
+Asked for: an animated entry, interior elements moving in the background, a first screen that stands out.
+
+- **Entry** (`src/components/motion/Intro.tsx`): a room is drawn in fine lines, the finished room appears in its arched doorway, and the visitor walks through the arch into the home page. About 3 seconds, once per visit, home page only. Any click, key, wheel or touch fast-forwards it; "Skip intro" sits top right. Never plays with reduced motion.
+- **Hero** (`src/components/home/Hero.tsx`, `HeroBackdrop.tsx`): the room photo sits in an arch that rises open; the headline rises word by word; a drafting-board drawing behind it (pendants that sway, a plan door that opens and closes, a lounge chair, a dimension line) draws itself and drifts with the pointer. A bronze seal turns as you scroll. Loops pause when the hero is off screen.
+- **Through the page**: section titles rise word by word, photos are uncovered from the bottom, a two-line word band slides with the scroll, project pictures show a "View" disc under the mouse, Lenis smooth scroll is back on desktop (paused under dialogs and menus).
+- All of it is set with `data-reveal` attributes (`src/hooks/use-scroll-reveals.ts`); reduced-motion visitors get the finished page with nothing moving.
