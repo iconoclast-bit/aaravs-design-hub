@@ -6,6 +6,7 @@ import Journey from '@/components/home/Journey';
 import About from '@/components/home/About';
 import Process from '@/components/home/Process';
 import Services from '@/components/home/Services';
+import LiveUpdates from '@/components/home/LiveUpdates';
 import Gallery from '@/components/home/Gallery';
 import Testimonials, { SHOW_TESTIMONIALS } from '@/components/home/Testimonials';
 import Contact from '@/components/home/Contact';
@@ -26,6 +27,7 @@ const Index = () => {
       <Gallery />
       <Services />
       <Process />
+      <LiveUpdates />
       <About />
       {SHOW_TESTIMONIALS && <Testimonials />}
       <div className="border-t border-ink/10">

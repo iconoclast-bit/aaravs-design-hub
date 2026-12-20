@@ -18,7 +18,7 @@ const Header = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [location.pathname]);
+  useEffect(() => setOpen(false), [location.key]);
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -55,8 +55,8 @@ const Header = () => {
                 to={item.path}
                 className={({ isActive }) =>
                   cn(
-                    'text-nav transition-colors duration-150',
-                    isActive ? 'text-ink underline decoration-bronze underline-offset-8' : 'text-ink-2 hover:text-ink',
+                    'whitespace-nowrap text-nav transition-colors duration-150',
+                    isActive && !item.path.includes('#') ? 'text-ink underline decoration-bronze underline-offset-8' : 'text-ink-2 hover:text-ink',
                   )
                 }
               >
@@ -66,7 +66,7 @@ const Header = () => {
           </nav>
 
           <div className="hidden items-center gap-6 lg:flex">
-            <a href={telHref} className="flex items-center gap-2 text-nav text-ink-2 transition-colors duration-150 hover:text-ink">
+            <a href={telHref} className="hidden items-center gap-2 whitespace-nowrap text-nav xl:flex text-ink-2 transition-colors duration-150 hover:text-ink">
               <Phone className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               {STUDIO.phoneDisplay}
             </a>
@@ -105,7 +105,7 @@ const Header = () => {
               end
               tabIndex={open ? 0 : -1}
               className={({ isActive }) =>
-                cn('border-b border-ink/10 py-4 font-serif text-[32px] leading-tight', isActive ? 'text-ink' : 'text-ink-2')
+                cn('border-b border-ink/10 py-4 font-serif text-[32px] leading-tight', isActive && !item.path.includes('#') ? 'text-ink' : 'text-ink-2')
               }
             >
               {item.title}
