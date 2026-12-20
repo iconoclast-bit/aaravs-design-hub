@@ -1,18 +1,19 @@
-import d1 from './d1.jpg.asset.json';
-import d3 from './d3.jpg.asset.json';
-import d4 from './d4.jpg.asset.json';
-import d5 from './d5.jpg.asset.json';
-import d6 from './d6.jpg.asset.json';
-import d7 from './d7.jpg.asset.json';
-import d8 from './d8.jpg.asset.json';
-import d9 from './d9.jpg.asset.json';
-import d10 from './d10.jpg.asset.json';
-import d11 from './d11.jpg.asset.json';
-import d12 from './d12.jpg.asset.json';
-import d13 from './d13.jpg.asset.json';
-import d14 from './d14.jpg.asset.json';
-import d19 from './d19.jpg.asset.json';
-import d20 from './d20.jpg.asset.json';
+// Photos live in public/images so the site works on any host, not just Lovable.
+const d1 = { url: '/images/drive/d1.jpg' };
+const d3 = { url: '/images/drive/d3.jpg' };
+const d4 = { url: '/images/drive/d4.jpg' };
+const d5 = { url: '/images/drive/d5.jpg' };
+const d6 = { url: '/images/drive/d6.jpg' };
+const d7 = { url: '/images/drive/d7.jpg' };
+const d8 = { url: '/images/drive/d8.jpg' };
+const d9 = { url: '/images/drive/d9.jpg' };
+const d10 = { url: '/images/drive/d10.jpg' };
+const d11 = { url: '/images/drive/d11.jpg' };
+const d12 = { url: '/images/drive/d12.jpg' };
+const d13 = { url: '/images/drive/d13.jpg' };
+const d14 = { url: '/images/drive/d14.jpg' };
+const d19 = { url: '/images/drive/d19.jpg' };
+const d20 = { url: '/images/drive/d20.jpg' };
 
 // Categorised so pages can pick images matching the copy.
 // d18 is the studio logo and intentionally excluded from portfolio grids.

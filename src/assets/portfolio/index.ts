@@ -1,11 +1,12 @@
-import a1 from './a1.jpg.asset.json';
-import a4 from './a4.jpg.asset.json';
-import a5 from './a5.jpg.asset.json';
-import livingArch from './living-arch.jpg.asset.json';
-import livingDining from './living-dining.jpg.asset.json';
-import office1 from './office-1.jpg.asset.json';
-import office2 from './office-2.jpg.asset.json';
 import { driveImages } from '../drive';
+// Photos live in public/images so the site works on any host, not just Lovable.
+const a1 = { url: '/images/portfolio/a1.jpg' };
+const a4 = { url: '/images/portfolio/a4.jpg' };
+const a5 = { url: '/images/portfolio/a5.jpg' };
+const livingArch = { url: '/images/portfolio/living-arch.jpg' };
+const livingDining = { url: '/images/portfolio/living-dining.jpg' };
+const office1 = { url: '/images/portfolio/office-1.jpg' };
+const office2 = { url: '/images/portfolio/office-2.jpg' };
 
 export const portfolio = {
   a1: a1.url,
