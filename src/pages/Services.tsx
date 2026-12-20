@@ -4,6 +4,7 @@ import Layout from '@/components/Layout';
 import { Button } from '@/components/ui/button';
 import { portfolio } from '@/assets/portfolio';
 import { Card, CardContent } from '@/components/ui/card';
+import { usePageMeta } from '@/hooks/use-page-meta';
 
 const services = [
   {
@@ -78,6 +79,11 @@ const additionalServices = [
 ];
 
 const Services = () => {
+  usePageMeta(
+    'Interior Design Services in Noida | Residential & Commercial',
+    'Residential, commercial and hospitality interior design in Noida and Delhi NCR: full home makeovers, office fit-outs, furniture, lighting and colour consultation.',
+    '/services',
+  );
   return (
     <Layout>
       {/* Hero Section */}
