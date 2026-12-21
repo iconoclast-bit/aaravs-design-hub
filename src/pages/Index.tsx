@@ -8,6 +8,7 @@ import Process from '@/components/home/Process';
 import Services from '@/components/home/Services';
 import LiveUpdates from '@/components/home/LiveUpdates';
 import Gallery from '@/components/home/Gallery';
+import SiteFilms from '@/components/home/SiteFilms';
 import Testimonials, { SHOW_TESTIMONIALS } from '@/components/home/Testimonials';
 import Contact from '@/components/home/Contact';
 import { usePageMeta } from '@/hooks/use-page-meta';
@@ -25,6 +26,7 @@ const Index = () => {
       <Journey />
       <ScrollBand />
       <Gallery />
+      <SiteFilms />
       <Services />
       <Process />
       <LiveUpdates />

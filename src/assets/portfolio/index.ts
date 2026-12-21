@@ -2,6 +2,8 @@ import { driveImages } from '../drive';
 // Photos live in public/images so the site works on any host, not just Lovable.
 const P = (f: string) => `/images/portfolio/${f}`;
 const D = (f: string) => `/images/drive/${f}`;
+// Stills taken from the studio's site videos (see src/lib/site-films.ts).
+const S = (f: string) => `/images/site/${f}`;
 
 export const portfolio = {
   a1: P('a1.jpg'),
@@ -46,6 +48,14 @@ export const projects: Project[] = [
   { key: 'd6', title: 'Reception console', category: 'Hospitality', src: D('d6.jpg'), ratio: 1200 / 1600, note: 'A slim console, round mirror and planting against a fluted wall at the entrance.', place: 'Rishikesh', year: '2022' },
   { key: 'd7', title: 'Cabin with oak shelving', category: 'Workspaces', src: D('d7.jpg'), ratio: 1600 / 1200, note: 'Built-in oak and white storage around a two-tone desk.' },
   { key: 'd8', title: 'Cabin with a steel display grid', category: 'Workspaces', src: D('d8.jpg'), ratio: 1600 / 1200, note: 'A black steel grid with yellow niches divides the cabin from the workspace.' },
+  { key: 'site-dining', title: 'Dining under a crystal chandelier', category: 'Homes', src: S('dining-chandelier.jpg'), ratio: 3 / 4, note: 'A long marble-topped table with velvet chairs, a stone-look feature wall and an oval crystal chandelier.' },
+  { key: 'site-mandir', title: 'Mandir with a carved jaali', category: 'Homes', src: S('mandir-jaali.jpg'), ratio: 3 / 4, note: 'A carved arch panel outlined in light, set above a white marble ledge.' },
+  { key: 'site-living-chandelier', title: 'Living room with a lit display tower', category: 'Homes', src: S('living-chandelier.jpg'), ratio: 3 / 4, note: 'Light lines across the ceiling, a brass chandelier and an open timber tower lit from below.' },
+  { key: 'site-kids-room', title: "A child's jungle bedroom", category: 'Homes', src: S('kids-room.jpg'), ratio: 3 / 4, note: 'A hand-drawn jungle mural over a blush upholstered bed, with a curved study desk alongside.' },
+  { key: 'site-mural-arch', title: 'Lounge with a painted arch mural', category: 'Homes', src: S('mural-arch.jpg'), ratio: 3 / 4, note: 'A painted arch mural and light-line ceiling, photographed on handover day with the furniture still wrapped.' },
+  { key: 'site-arched-passage', title: 'Arched passage', category: 'Homes', src: S('arched-passage.jpg'), ratio: 3 / 4, note: 'A timber-lined arch frames the view from the bedrooms through to the lounge.' },
+  { key: 'site-light-lines', title: 'Living room with light-line ceilings', category: 'Homes', src: S('light-lines-living.jpg'), ratio: 3 / 4, note: 'Recessed light lines trace the ceiling over a glossy floor and a round glass table.' },
+  { key: 'site-light-corridor', title: 'Entrance passage in light', category: 'Homes', src: S('light-corridor.jpg'), ratio: 3 / 4, note: 'Light lines wrap the ceiling and walls of a long entrance passage, photographed mid-build.' },
 ];
 
 /** Category, place and year, as one quiet caption line. */
