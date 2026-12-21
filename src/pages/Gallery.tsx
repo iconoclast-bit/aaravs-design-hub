@@ -4,6 +4,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import Layout from '@/components/Layout';
 import CtaBand from '@/components/CtaBand';
+import SiteFilms from '@/components/home/SiteFilms';
 import { projects, projectMeta, type Category } from '@/assets/portfolio';
 import { usePageMeta } from '@/hooks/use-page-meta';
 
@@ -110,6 +111,8 @@ const Gallery = () => {
           ))}
         </ul>
       </section>
+
+      <SiteFilms />
 
       <CtaBand title="Like what you see?" />
 
